@@ -1,0 +1,224 @@
+name: CI / CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PNPM_VERSION: '9.0.0'
+  NODE_VERSION: '22'
+
+jobs:
+  # ─────────────────────────────────────────────────────────
+  # CI — runs on every push and PR
+  # ─────────────────────────────────────────────────────────
+  ci:
+    name: Typecheck · Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Build workspace packages first so that downstream apps can import them.
+      # Turbo caches the output — subsequent steps reuse it.
+      - name: Build packages
+        run: pnpm turbo build --filter="./packages/**"
+
+      # apps/web lint = tsc --noEmit; apps/engine typecheck = tsc --noEmit
+      - name: Typecheck
+        run: pnpm turbo typecheck
+
+      - name: Test
+        run: pnpm exec vitest run
+        env:
+          NODE_ENV: test
+
+  # ─────────────────────────────────────────────────────────
+  # Deploy Web → Vercel
+  # Runs only on push to main after CI passes.
+  #
+  # Required secrets (Settings → Secrets → Actions):
+  #   VERCEL_TOKEN       — from vercel.com/account/tokens
+  #   VERCEL_ORG_ID      — from .vercel/project.json after `vercel link`
+  #   VERCEL_PROJECT_ID  — from .vercel/project.json after `vercel link`
+  #
+  # IMPORTANT: disable the Vercel GitHub integration in the Vercel dashboard
+  # (Project → Settings → Git → Disconnect) to avoid double-deploys.
+  # ─────────────────────────────────────────────────────────
+  deploy-web:
+    name: Deploy Web → Vercel
+    runs-on: ubuntu-latest
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Pull Vercel project config
+        run: npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: apps/web
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Build for Vercel
+        run: npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: apps/web
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Deploy to Vercel
+        run: npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: apps/web
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+  # ─────────────────────────────────────────────────────────
+  # Update canonical docs on merge to main.
+  # Runs after CI passes. Claude reads the diff + PRD/architecture
+  # and updates affected doc files. The bot commits back to main
+  # with [skip ci] to avoid re-triggering the pipeline.
+  # Optionally mirrors updated docs to Confluence.
+  #
+  # Required secrets:
+  #   ANTHROPIC_API_KEY         — Anthropic API key
+  #
+  # Optional (Confluence mirror):
+  #   CONFLUENCE_BASE_URL       — e.g. https://your-org.atlassian.net
+  #   CONFLUENCE_EMAIL          — Atlassian account email
+  #   CONFLUENCE_API_TOKEN      — from id.atlassian.com/manage-profile/security
+  #   CONFLUENCE_PAGE_FEATURE_SPEC — Confluence page ID for feature-spec.md
+  #   CONFLUENCE_PAGE_PRD          — Confluence page ID for PRD.md
+  # ─────────────────────────────────────────────────────────
+  update-docs:
+    name: Update canonical docs
+    runs-on: ubuntu-latest
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    permissions:
+      contents: write
+    # `secrets` isn't a valid context inside `if:` (GitHub Actions rejects it at parse
+    # time, regardless of whether the secret is set) — so resolve the presence check
+    # into a job-level env var here, and check that instead in the step's `if:` below.
+    env:
+      HAS_CONFLUENCE_SECRETS: ${{ secrets.CONFLUENCE_BASE_URL != '' }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Get changed implementation files
+        id: changed
+        run: |
+          FILES=$(git diff HEAD~1 HEAD --name-only \
+            | grep -E '\.(ts|tsx|sql)$' \
+            | grep -v '\.test\.' \
+            | grep -v '\.spec\.' \
+            | tr '\n' ',' || true)
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+          echo "Changed implementation files: $FILES"
+
+      - name: Update canonical docs
+        if: steps.changed.outputs.files != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CHANGED_FILES: ${{ steps.changed.outputs.files }}
+          MERGE_SHA: ${{ github.sha }}
+          MERGE_MESSAGE: ${{ github.event.head_commit.message }}
+        run: node scripts/on-merge/update-docs.mjs
+
+      - name: Commit updated docs
+        if: steps.changed.outputs.files != ''
+        run: |
+          git config user.name "Crucible Docs Bot"
+          git config user.email "docs-bot@noreply.github.com"
+          git add docs/ context/
+          if git diff --staged --quiet; then
+            echo "No doc changes to commit."
+          else
+            git commit -m "docs: sync canonical docs for $(git rev-parse --short HEAD~1) [skip ci]"
+            git push
+          fi
+
+      - name: Push to Confluence
+        if: steps.changed.outputs.files != '' && env.HAS_CONFLUENCE_SECRETS == 'true'
+        env:
+          CONFLUENCE_BASE_URL: ${{ secrets.CONFLUENCE_BASE_URL }}
+          CONFLUENCE_EMAIL: ${{ secrets.CONFLUENCE_EMAIL }}
+          CONFLUENCE_API_TOKEN: ${{ secrets.CONFLUENCE_API_TOKEN }}
+          CONFLUENCE_PAGE_FEATURE_SPEC: ${{ secrets.CONFLUENCE_PAGE_FEATURE_SPEC }}
+          CONFLUENCE_PAGE_PRD: ${{ secrets.CONFLUENCE_PAGE_PRD }}
+        run: node scripts/on-merge/confluence-push.mjs
+
+  # ─────────────────────────────────────────────────────────
+  # Deploy Engine → Fly.io
+  # Runs only on push to main after CI passes.
+  #
+  # Required secrets:
+  #   FLY_API_TOKEN — from `fly auth token`
+  #
+  # One-time setup (local, before first deploy):
+  #   cd apps/engine && fly launch --no-deploy   # creates the Fly app + updates fly.toml
+  # ─────────────────────────────────────────────────────────
+  deploy-engine:
+    name: Deploy Engine → Fly.io
+    runs-on: ubuntu-latest
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      # Run from repo root so the Docker build context includes packages/
+      - name: Deploy to Fly.io
+        run: flyctl deploy --config apps/engine/fly.toml --remote-only --wait-timeout 120
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

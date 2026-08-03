@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intent Studio — Product Foundation Framework</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .gauge { position: relative; width: 100px; height: 100px; }
+    .gauge-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+    .gauge-circle { fill: none; stroke-width: 8; }
+    .dimension-card { transition: all 0.2s; cursor: pointer; }
+    .dimension-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+    .dimension-card.locked { opacity: 0.7; cursor: default; }
+    .dimension-card.locked:hover { transform: none; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; overflow-y: auto; }
+    .modal.active { display: flex; }
+    .modal-content { background: white; border-radius: 12px; padding: 32px; max-width: 900px; max-height: 90vh; overflow-y: auto; margin: auto; }
+    .health-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+    .health-fill { height: 100%; transition: width 0.3s, background-color 0.3s; }
+    .toast { position: fixed; bottom-4 right-4; background: #16a34a; color: white; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 2000; animation: slideIn 0.3s; }
+    @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .tooltip { position: relative; display: inline-block; cursor: help; border-bottom: 1px dotted #64748b; }
+    .tooltip .tooltiptext { visibility: hidden; width: 280px; background-color: #1e293b; color: #e2e8f0; text-align: left; border-radius: 6px; padding: 12px; position: absolute; z-index: 1; bottom: 125%; left: 50%; margin-left: -140px; opacity: 0; transition: opacity 0.3s; font-size: 12px; }
+    .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+    .conflict-badge { background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .warning-banner { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 16px; border-radius: 6px; margin-bottom: 16px; }
+    .btn-primary { background: #2563eb; color: white; padding: 10px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; transition: background 0.2s; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #e2e8f0; color: #334155; padding: 10px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; transition: background 0.2s; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .example-box { background: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px; border-radius: 4px; margin: 8px 0; font-size: 13px; }
+    .mistake-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px; border-radius: 4px; margin: 8px 0; font-size: 13px; }
+    .collapsible-header { cursor: pointer; padding: 8px; background: #f1f5f9; border-radius: 4px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .collapsible-content { display: none; padding: 12px; border-left: 2px solid #cbd5e1; margin-left: 8px; margin-top: 8px; }
+    .collapsible-content.active { display: block; }
+    .tab-button { padding: 12px 20px; cursor: pointer; border: none; background: transparent; font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .tab-button.active { border-bottom-color: #2563eb; color: #2563eb; }
+    .landing-card { background: white; border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; transition: all 0.2s; border: 2px solid #e2e8f0; }
+    .landing-card:hover { border-color: #2563eb; box-shadow: 0 8px 16px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="bg-slate-50">
+
+<!-- CREATE/LANDING PAGE -->
+<div id="landing-page" class="landing-page">
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-100 flex items-center justify-center p-6">
+    <div class="max-w-5xl w-full">
+      <div class="text-center mb-16">
+        <h1 class="text-5xl font-bold text-slate-900 mb-4">Intent Studio</h1>
+        <p class="text-xl text-slate-600">Define your product strategy across 14 key dimensions</p>
+        <p class="text-sm text-slate-500 mt-2">Typically takes 4-6 hours for a thorough strategy</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 mb-12">
+        <div class="landing-card" onclick="createNewStrategy()">
+          <div class="text-4xl mb-4">📝</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Blank Strategy</h3>
+          <p class="text-slate-600 text-sm">Start from scratch with a clean canvas</p>
+        </div>
+
+        <div class="landing-card" onclick="showTemplates()">
+          <div class="text-4xl mb-4">📋</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Use Template</h3>
+          <p class="text-slate-600 text-sm">Pick from pre-built templates with example data</p>
+        </div>
+
+        <div class="landing-card" onclick="loadExample()">
+          <div class="text-4xl mb-4">⭐</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Load Example</h3>
+          <p class="text-slate-600 text-sm">See a completed strategy (Smart Notifications)</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow p-8 mb-8">
+        <h2 class="text-2xl font-bold text-slate-900 mb-4">The 4 Pillars</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="border-l-4 border-blue-600 pl-4">
+            <h3 class="font-bold text-blue-900">📍 Market</h3>
+            <p class="text-sm text-slate-600 mt-1">What problem? For whom? Why now? Competition?</p>
+          </div>
+          <div class="border-l-4 border-blue-500 pl-4">
+            <h3 class="font-bold text-blue-900">💰 Economics</h3>
+            <p class="text-sm text-slate-600 mt-1">How do you make money? Market size? Launch plan? Financials?</p>
+          </div>
+          <div class="border-l-4 border-green-600 pl-4">
+            <h3 class="font-bold text-green-900">🏗️ Delivery</h3>
+            <p class="text-sm text-slate-600 mt-1">How do you build it? Features? Partnerships? Team?</p>
+          </div>
+          <div class="border-l-4 border-slate-600 pl-4">
+            <h3 class="font-bold text-slate-900">🎯 Organization</h3>
+            <p class="text-sm text-slate-600 mt-1">Strategic fit? Stakeholder value? Impact?</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="recent-strategies" style="display: none;" class="bg-white rounded-lg shadow p-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Recent Drafts</h2>
+        <div id="recent-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATE MODAL -->
+<div id="templates-modal" class="modal">
+  <div class="modal-content">
+    <h2 class="text-2xl font-bold text-slate-900 mb-6">Choose a Template</h2>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="border-2 border-slate-300 rounded-lg p-4 cursor-pointer hover:border-blue-500" onclick="loadTemplate('saas')">
+        <h3 class="font-bold text-slate-900">SaaS Product</h3>
+        <p class="text-sm text-slate-600">B2B subscription model</p>
+      </div>
+      <div class="border-2 border-slate-300 rounded-lg p-4 cursor-pointer hover:border-blue-500" onclick="loadTemplate('mobile')">
+        <h3 class="font-bold text-slate-900">Mobile App</h3>
+        <p class="text-sm text-slate-600">Consumer iOS/Android</p>
+      </div>
+      <div class="border-2 border-slate-300 rounded-lg p-4 cursor-pointer hover:border-blue-500" onclick="loadTemplate('internal')">
+        <h3 class="font-bold text-slate-900">Internal Platform</h3>
+        <p class="text-sm text-slate-600">Employee productivity tool</p>
+      </div>
+      <div class="border-2 border-slate-300 rounded-lg p-4 cursor-pointer hover:border-blue-500" onclick="loadTemplate('enterprise')">
+        <h3 class="font-bold text-slate-900">Enterprise Solution</h3>
+        <p class="text-sm text-slate-600">B2B complex sales</p>
+      </div>
+    </div>
+    <button onclick="closeModal('templates-modal')" class="btn-secondary w-full mt-6">Cancel</button>
+  </div>
+</div>
+
+<!-- SESSION RESUME MODAL -->
+<div id="resume-modal" class="modal">
+  <div class="modal-content max-w-md">
+    <h2 class="text-2xl font-bold text-slate-900 mb-4">Resume Draft?</h2>
+    <p class="text-slate-600 mb-6">You have a strategy in progress. Continue or start fresh?</p>
+    <div class="flex gap-4">
+      <button onclick="resumeStrategy()" class="btn-primary flex-1">Resume Draft</button>
+      <button onclick="createNewStrategy()" class="btn-secondary flex-1">Start Fresh</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" style="display: none;" class="flex h-screen">
+  <!-- LEFT SIDEBAR -->
+  <div class="w-64 bg-slate-900 text-white p-6 overflow-y-auto">
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold mb-1">Intent Studio</h1>
+      <p class="text-slate-400 text-xs">Product Foundation Framework</p>
+      <p id="strategy-name" class="text-slate-300 text-sm mt-2 font-medium"></p>
+    </div>
+
+    <!-- Progress -->
+    <div class="bg-slate-800 rounded-lg p-4 mb-8">
+      <div class="text-xs font-semibold text-slate-400 uppercase mb-2">Progress</div>
+      <div class="text-2xl font-bold text-slate-200 mb-2"><span id="dims-complete">0</span>/14</div>
+      <div class="health-bar mb-2"><div class="health-fill" id="progress-bar" style="width: 0%; background-color: #3b82f6;"></div></div>
+      <div class="text-xs text-slate-400">Last edited: <span id="last-edited">now</span></div>
+      <div class="text-xs text-slate-400 mt-2">Auto-saving...</div>
+    </div>
+
+    <!-- Pillar Health -->
+    <div class="space-y-3 mb-8">
+      <div class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Pillar Health</div>
+      <div class="bg-slate-800 rounded-lg p-4 cursor-pointer hover:bg-slate-750" onclick="switchTab('market')">
+        <div class="flex justify-between items-center mb-2">
+          <div class="text-sm font-semibold text-slate-200">Market</div>
+          <div id="lock-market" class="text-xs">🔓</div>
+        </div>
+        <div class="health-bar mb-2"><div class="health-fill" id="health-market" style="width: 0%; background-color: #3b82f6;"></div></div>
+        <div class="text-xs text-slate-400"><span id="pct-market">0</span>%</div>
+      </div>
+      <div class="bg-slate-800 rounded-lg p-4 cursor-pointer hover:bg-slate-750" onclick="switchTab('economics')">
+        <div class="flex justify-between items-center mb-2">
+          <div class="text-sm font-semibold text-slate-200">Economics</div>
+          <div id="lock-economics" class="text-xs">🔓</div>
+        </div>
+        <div class="health-bar mb-2"><div class="health-fill" id="health-economics" style="width: 0%; background-color: #3b82f6;"></div></div>
+        <div class="text-xs text-slate-400"><span id="pct-economics">0</span>%</div>
+      </div>
+      <div class="bg-slate-800 rounded-lg p-4 cursor-pointer hover:bg-slate-750" onclick="switchTab('delivery')">
+        <div class="flex justify-between items-center mb-2">
+          <div class="text-sm font-semibold text-slate-200">Delivery</div>
+          <div id="lock-delivery" class="text-xs">🔓</div>
+        </div>
+        <div class="health-bar mb-2"><div class="health-fill" id="health-delivery" style="width: 0%; background-color: #16a34a;"></div></div>
+        <div class="text-xs text-slate-400"><span id="pct-delivery">0</span>%</div>
+      </div>
+      <div class="bg-slate-800 rounded-lg p-4 cursor-pointer hover:bg-slate-750" onclick="switchTab('organization')">
+        <div class="flex justify-between items-center mb-2">
+          <div class="text-sm font-semibold text-slate-200">Organization</div>
+          <div id="lock-organization" class="text-xs">🔓</div>
+        </div>
+        <div class="health-bar mb-2"><div class="health-fill" id="health-organization" style="width: 0%; background-color: #78716c;"></div></div>
+        <div class="text-xs text-slate-400"><span id="pct-organization">0</span>%</div>
+      </div>
+    </div>
+
+    <!-- Export & Actions -->
+    <div class="border-t border-slate-700 pt-6">
+      <div class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">Export</div>
+      <div class="space-y-2">
+        <button onclick="exportPDF()" class="btn-secondary btn-sm w-full">📄 Export as PDF</button>
+        <button onclick="exportJSON()" class="btn-secondary btn-sm w-full">📋 Export as JSON</button>
+        <button onclick="generateShareLink()" class="btn-secondary btn-sm w-full">🔗 Share Link</button>
+        <button onclick="undoChanges()" class="btn-secondary btn-sm w-full">↶ Undo</button>
+        <button onclick="redoChanges()" class="btn-secondary btn-sm w-full">↷ Redo</button>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-700 pt-6 mt-6">
+      <button onclick="backToLanding()" class="btn-secondary w-full text-sm">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 overflow-y-auto bg-slate-50">
+    <div class="p-8 max-w-6xl">
+      <!-- Tab Navigation -->
+      <div class="flex gap-8 mb-8 border-b border-slate-200">
+        <button class="tab-button active" onclick="switchTab('market')">📍 Market</button>
+        <button class="tab-button" onclick="switchTab('economics')">💰 Economics</button>
+        <button class="tab-button" onclick="switchTab('delivery')">🏗️ Delivery</button>
+        <button class="tab-button" onclick="switchTab('organization')">🎯 Organization</button>
+      </div>
+
+      <!-- Market Pillar -->
+      <div id="tab-market" class="tab-content">
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">Market Pillar</h2>
+        <p class="text-slate-600 mb-8">Define the problem you're solving, for whom, why now, and your competitive advantage.</p>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-600" data-dimension="product-vision">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">📍 Product Vision</h3>
+            <p class="text-sm text-slate-600 mb-4">Core purpose and strategic direction</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-product-vision" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-product-vision">Empty</span>
+                <span id="pct-product-vision">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('product-vision')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-600" data-dimension="problem-definition">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">🎯 Problem Definition</h3>
+            <p class="text-sm text-slate-600 mb-4">Specific user problems and market needs</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-problem-definition" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-problem-definition">Empty</span>
+                <span id="pct-problem-definition">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('problem-definition')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-600" data-dimension="market-window">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">⏱️ Market Window</h3>
+            <p class="text-sm text-slate-600 mb-4">Timing and macro tailwinds</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-market-window" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-market-window">Empty</span>
+                <span id="pct-market-window">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('market-window')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-600" data-dimension="competitive-position">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">⚔️ Competitive Position</h3>
+            <p class="text-sm text-slate-600 mb-4">Competitive landscape and differentiation</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-competitive-position" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-competitive-position">Empty</span>
+                <span id="pct-competitive-position">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('competitive-position')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Economics Pillar (collapsed for brevity) -->
+      <div id="tab-economics" class="tab-content" style="display: none;">
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">Economics Pillar</h2>
+        <p class="text-slate-600 mb-8">Revenue model, market opportunity, GTM strategy, and financial sustainability.</p>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-500" data-dimension="revenue-model">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">💰 Revenue Model</h3>
+            <p class="text-sm text-slate-600 mb-4">How you make money and monetize</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-revenue-model" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-revenue-model">Empty</span>
+                <span id="pct-revenue-model">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('revenue-model')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-500" data-dimension="market-size">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">📊 Market Size</h3>
+            <p class="text-sm text-slate-600 mb-4">TAM, addressable market, and opportunity</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-market-size" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-market-size">Empty</span>
+                <span id="pct-market-size">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('market-size')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-500" data-dimension="financial-model">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">📈 Financial Model</h3>
+            <p class="text-sm text-slate-600 mb-4">Unit economics and path to profitability</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-financial-model" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-financial-model">Empty</span>
+                <span id="pct-financial-model">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('financial-model')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+
+          <div class="dimension-card bg-white rounded-lg shadow p-6 border-l-4 border-blue-500" data-dimension="launch-plan">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">🚀 Launch Plan</h3>
+            <p class="text-sm text-slate-600 mb-4">Go-to-market strategy and distribution</p>
+            <div class="mb-4">
+              <div class="health-bar mb-2"><div class="health-fill" id="health-launch-plan" style="width: 0%;"></div></div>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span id="status-launch-plan">Empty</span>
+                <span id="pct-launch-plan">0%</span>
+              </div>
+            </div>
+            <button onclick="editDimension('launch-plan')" class="btn-primary btn-sm w-full">Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Pillar (collapsed) -->
+      <div id="tab-delivery" class="tab-content" style="display: none;">
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">Delivery Pillar</h2>
+        <p class="text-slate-600 mb-8">Technical approach, features, partnerships, and team requirements.</p>
+        <p class="text-slate-600">Dimensions: Architecture, Features, Partnerships, Team Structure</p>
+      </div>
+
+      <!-- Organization Pillar (collapsed) -->
+      <div id="tab-organization" class="tab-content" style="display: none;">
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">Organization Pillar</h2>
+        <p class="text-slate-600 mb-8">Strategic alignment and stakeholder value creation.</p>
+        <p class="text-slate-600">Dimensions: Strategic Fit, Value Creation</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDITOR MODAL -->
+<div id="editor-modal" class="modal">
+  <div class="modal-content max-w-2xl">
+    <h2 id="editor-title" class="text-2xl font-bold text-slate-900 mb-2"></h2>
+    <p id="editor-description" class="text-slate-600 mb-6"></p>
+
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <span>💡 How to think through this dimension</span>
+        <span>▼</span>
+      </div>
+      <div id="thinking-guidance" class="collapsible-content active"></div>
+    </div>
+
+    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded mb-6">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <span>✅ Strong vs Weak Examples</span>
+        <span>▼</span>
+      </div>
+      <div id="examples-section" class="collapsible-content active"></div>
+    </div>
+
+    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded mb-6">
+      <div class="collapsible-header" onclick="toggleCollapsible(this)">
+        <span>⚠️ Common Mistakes to Avoid</span>
+        <span>▼</span>
+      </div>
+      <div id="mistakes-section" class="collapsible-content active"></div>
+    </div>
+
+    <label class="block text-sm font-semibold text-slate-900 mb-2">Your Response</label>
+    <textarea id="editor-input" class="w-full border border-slate-300 rounded-lg p-4 mb-4 h-32" placeholder="Fill in your answer..."></textarea>
+
+    <label class="block text-sm font-semibold text-slate-900 mb-2">Confidence Level</label>
+    <div class="flex items-center gap-4 mb-6">
+      <input type="range" id="confidence-slider" min="0" max="100" value="50" class="flex-1" onchange="updateConfidenceLabel()">
+      <span id="confidence-label" class="text-sm text-slate-600 w-24">Moderate (50%)</span>
+    </div>
+    <p class="text-xs text-slate-500 mb-6">0% = Uncertain · 50% = Moderate · 100% = Validated in Market</p>
+
+    <div class="flex gap-4">
+      <button onclick="saveAndClose()" class="btn-primary flex-1">Save Changes</button>
+      <button onclick="launchGrill()" class="btn-secondary flex-1">Launch Grill</button>
+      <button onclick="closeModal('editor-modal')" class="btn-secondary flex-1">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- GRILL SESSION MODAL -->
+<div id="grill-modal" class="modal">
+  <div class="modal-content max-w-2xl">
+    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded mb-6">
+      <h3 class="font-bold text-amber-900">🎯 Grill Session</h3>
+      <p class="text-sm text-amber-800 mt-2">You'll be asked challenging questions about this dimension. Answer honestly — this is how you stress-test your thinking.</p>
+    </div>
+
+    <h2 id="grill-question" class="text-xl font-bold text-slate-900 mb-4"></h2>
+    <textarea id="grill-answer" class="w-full border border-slate-300 rounded-lg p-4 mb-4 h-24" placeholder="Your response..."></textarea>
+
+    <div id="grill-feedback" class="bg-slate-50 p-4 rounded mb-6" style="display: none;">
+      <p id="feedback-text" class="text-slate-700"></p>
+    </div>
+
+    <div class="flex gap-4">
+      <button onclick="submitGrillAnswer()" class="btn-primary flex-1">Submit Answer</button>
+      <button onclick="closeModal('grill-modal')" class="btn-secondary flex-1">Exit Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPROVAL MODAL -->
+<div id="approval-modal" class="modal">
+  <div class="modal-content max-w-2xl">
+    <h2 class="text-3xl font-bold text-slate-900 mb-4">🎉 Strategy Approved!</h2>
+    <p class="text-slate-600 mb-6">All 14 dimensions are locked and validated. What's next?</p>
+
+    <div class="space-y-4 mb-8">
+      <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded cursor-pointer hover:bg-blue-100" onclick="showNextSteps('share')">
+        <h3 class="font-bold text-blue-900">📤 Share with Team</h3>
+        <p class="text-sm text-blue-800">Export and send to stakeholders for feedback</p>
+      </div>
+      <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded cursor-pointer hover:bg-green-100" onclick="showNextSteps('roadmap')">
+        <h3 class="font-bold text-green-900">📋 Create Roadmap</h3>
+        <p class="text-sm text-green-800">Break strategy into phases and features</p>
+      </div>
+      <div class="bg-purple-50 border-l-4 border-purple-600 p-4 rounded cursor-pointer hover:bg-purple-100" onclick="showNextSteps('cascade')">
+        <h3 class="font-bold text-purple-900">🏢 Align Organization</h3>
+        <p class="text-sm text-purple-800">Share strategy across departments and teams</p>
+      </div>
+      <div class="bg-orange-50 border-l-4 border-orange-600 p-4 rounded cursor-pointer hover:bg-orange-100" onclick="showNextSteps('measure')">
+        <h3 class="font-bold text-orange-900">📊 Track Progress</h3>
+        <p class="text-sm text-orange-800">Set up metrics and measurement dashboard</p>
+      </div>
+    </div>
+
+    <button onclick="closeModal('approval-modal')" class="btn-secondary w-full">Back to Strategy</button>
+  </div>
+</div>
+
+<script>
+const STATE = {
+  strategy: null,
+  dimensions: {},
+  history: [],
+  historyIndex: -1,
+  saved: true
+};
+
+const DIMENSIONS = {
+  'market': [
+    { id: 'product-vision', name: 'Product Vision', pillar: 'market', icon: '📍' },
+    { id: 'problem-definition', name: 'Problem Definition', pillar: 'market', icon: '🎯' },
+    { id: 'market-window', name: 'Market Window', pillar: 'market', icon: '⏱️' },
+    { id: 'competitive-position', name: 'Competitive Position', pillar: 'market', icon: '⚔️' }
+  ],
+  'economics': [
+    { id: 'revenue-model', name: 'Revenue Model', pillar: 'economics', icon: '💰' },
+    { id: 'market-size', name: 'Market Size', pillar: 'economics', icon: '📊' },
+    { id: 'financial-model', name: 'Financial Model', pillar: 'economics', icon: '📈' },
+    { id: 'launch-plan', name: 'Launch Plan', pillar: 'economics', icon: '🚀' }
+  ],
+  'delivery': [
+    { id: 'architecture', name: 'Architecture', pillar: 'delivery', icon: '🏗️' },
+    { id: 'features', name: 'Features', pillar: 'delivery', icon: '⚙️' },
+    { id: 'partnerships', name: 'Partnerships', pillar: 'delivery', icon: '🤝' },
+    { id: 'team-structure', name: 'Team Structure', pillar: 'delivery', icon: '👥' }
+  ],
+  'organization': [
+    { id: 'strategic-fit', name: 'Strategic Fit', pillar: 'organization', icon: '🎯' },
+    { id: 'value-creation', name: 'Value Creation', pillar: 'organization', icon: '✨' }
+  ]
+};
+
+const GUIDANCE = {
+  'product-vision': {
+    thinking: `How to approach this:\n1. Start with your core insight — what's the fundamental problem or opportunity?\n2. Define how your product solves it uniquely\n3. What's the 3-5 year vision if this works?\n\nStakeholders to involve: CEO, Head of Product, Founding team\n\nResearch needed: Customer interviews, market trends, competitive analysis`,
+    strong: `"Enable product teams to ship features 10x faster by automatically detecting and fixing architectural drift, reducing code review friction by 60% and deployment risk by 90%."\n\nWhy strong: Specific impact (10x), clear mechanism (detect/fix drift), measurable outcomes.`,
+    weak: `"Build a software platform that helps with product development."\n\nWhy weak: Too vague, no specificity, unmeasurable.`,
+    mistakes: `❌ "We don't need a vision, just execution"\n❌ "Our vision is to be the market leader" (too generic)\n❌ Missing the "why it matters" piece\n✓ Instead: Start with the insight, make it concrete, explain the impact`
+  },
+  'problem-definition': {
+    thinking: `How to approach this:\n1. Talk to 10-20 potential users about their pain\n2. Quantify the problem: How often? Impact? Workarounds?\n3. Why haven't they solved it yet?\n\nStakeholders: Product, Sales, Customer Success\n\nResearch: Support tickets, user interviews, forums`,
+    strong: `"Sales teams waste 15+ hours/week on manual CRM updates. Current workarounds (Zapier, IFTF scripts) don't scale or require $5k+ integration fees. Switching costs keep them stuck."\n\nWhy strong: Specific, quantified, explains current solutions, identifies switching costs.`,
+    weak: `"People need better software."\n\nWhy weak: No specificity, no quantification, no evidence.`,
+    mistakes: `❌ "We have no competitors" (there's always an alternative solution)\n❌ "The pain is obvious" (prove it with data)\n❌ Missing the "how do they cope today" piece\n✓ Instead: Be specific, quantify, explain alternatives`
+  }
+};
+
+function initializeApp() {
+  const hasDraft = localStorage.getItem('intentStudioDraft');
+  if (hasDraft && !window.location.hash.includes('fresh')) {
+    document.getElementById('resume-modal').classList.add('active');
+  }
+}
+
+function createNewStrategy() {
+  closeModal('resume-modal');
+  STATE.strategy = {
+    name: 'New Strategy - ' + new Date().toLocaleDateString(),
+    createdAt: new Date(),
+    lastEdited: new Date()
+  };
+  initializeStrategy();
+}
+
+function loadTemplate(type) {
+  closeModal('templates-modal');
+  const templates = {
+    'saas': { name: 'SaaS Product Strategy', data: {} },
+    'mobile': { name: 'Mobile App Strategy', data: {} },
+    'internal': { name: 'Internal Platform Strategy', data: {} },
+    'enterprise': { name: 'Enterprise Solution Strategy', data: {} }
+  };
+  STATE.strategy = templates[type];
+  initializeStrategy();
+}
+
+function loadExample() {
+  closeModal('landing-page');
+  STATE.strategy = { name: 'Smart Notifications Product (Example)', isExample: true };
+  initializeStrategy();
+  // Load example data for Smart Notifications
+  STATE.dimensions['product-vision'] = {
+    content: 'Intelligent notification system that learns user preferences and reduces notification fatigue by 80%, enabling users to focus on what matters.',
+    confidence: 95
+  };
+  updateUI();
+}
+
+function resumeStrategy() {
+  closeModal('resume-modal');
+  const draft = JSON.parse(localStorage.getItem('intentStudioDraft'));
+  STATE.strategy = draft.strategy;
+  STATE.dimensions = draft.dimensions;
+  initializeStrategy();
+  updateUI();
+}
+
+function initializeStrategy() {
+  document.getElementById('landing-page').style.display = 'none';
+  document.getElementById('main-app').style.display = 'flex';
+  document.getElementById('strategy-name').textContent = STATE.strategy.name;
+  updateUI();
+  setInterval(autoSave, 30000);
+}
+
+function editDimension(dimensionId) {
+  const dim = findDimension(dimensionId);
+  const guidance = GUIDANCE[dimensionId] || { thinking: 'Consider...', strong: 'Example...', weak: 'Not...', mistakes: 'Avoid...' };
+
+  document.getElementById('editor-title').textContent = `${dim.icon} ${dim.name}`;
+  document.getElementById('editor-description').textContent = dim.name;
+  document.getElementById('thinking-guidance').innerHTML = `<p>${guidance.thinking.replace(/\n/g, '<br>')}</p>`;
+  document.getElementById('examples-section').innerHTML = `<div class="example-box">${guidance.strong.replace(/\n/g, '<br>')}</div><div class="example-box mt-3">${guidance.weak.replace(/\n/g, '<br>')}</div>`;
+  document.getElementById('mistakes-section').innerHTML = `<p>${guidance.mistakes.replace(/\n/g, '<br>')}</p>`;
+
+  const current = STATE.dimensions[dimensionId] || { content: '', confidence: 50 };
+  document.getElementById('editor-input').value = current.content;
+  document.getElementById('confidence-slider').value = current.confidence;
+  updateConfidenceLabel();
+
+  document.getElementById('editor-modal').dataset.dimension = dimensionId;
+  document.getElementById('editor-modal').classList.add('active');
+}
+
+function saveAndClose() {
+  const dimensionId = document.getElementById('editor-modal').dataset.dimension;
+  const content = document.getElementById('editor-input').value;
+  const confidence = parseInt(document.getElementById('confidence-slider').value);
+
+  STATE.dimensions[dimensionId] = { content, confidence };
+  STATE.saved = false;
+  updateUI();
+  closeModal('editor-modal');
+
+  document.getElementById('editor-input').value = '';
+  document.getElementById('confidence-slider').value = 50;
+
+  showToast('Changes saved');
+}
+
+function launchGrill() {
+  const dimensionId = document.getElementById('editor-modal').dataset.dimension;
+  const questions = [
+    'How did you validate this assumption with real users?',
+    'What would change your mind about this?',
+    'How does this compare to alternative approaches?',
+    'What are the biggest risks here?',
+    'How will you measure success?'
+  ];
+
+  document.getElementById('grill-question').textContent = questions[Math.floor(Math.random() * questions.length)];
+  document.getElementById('grill-modal').dataset.dimension = dimensionId;
+  closeModal('editor-modal');
+  document.getElementById('grill-modal').classList.add('active');
+}
+
+function submitGrillAnswer() {
+  const feedback = [
+    'Strong thinking. How did you arrive at this conclusion?',
+    'Interesting. What evidence supports this?',
+    'That\'s a good start. What would you do differently?',
+    'Solid reasoning. What are the failure modes?'
+  ];
+
+  document.getElementById('feedback-text').textContent = feedback[Math.floor(Math.random() * feedback.length)];
+  document.getElementById('grill-feedback').style.display = 'block';
+}
+
+function updateUI() {
+  const allDims = Object.values(DIMENSIONS).flat();
+  let complete = 0;
+
+  allDims.forEach(dim => {
+    const data = STATE.dimensions[dim.id];
+    const health = data ? (data.content.length > 0 ? data.confidence : 0) : 0;
+    const status = !data ? 'Empty' : health < 50 ? 'In Progress' : health < 80 ? 'Complete' : 'Validated';
+
+    document.getElementById(`health-${dim.id}`).style.width = health + '%';
+    document.getElementById(`health-${dim.id}`).style.backgroundColor = health < 50 ? '#ef4444' : health < 80 ? '#eab308' : '#16a34a';
+    document.getElementById(`status-${dim.id}`).textContent = status;
+    document.getElementById(`pct-${dim.id}`).textContent = Math.round(health);
+
+    if (health >= 80) complete++;
+  });
+
+  document.getElementById('dims-complete').textContent = complete;
+  document.getElementById('progress-bar').style.width = (complete / 14 * 100) + '%';
+  document.getElementById('last-edited').textContent = new Date().toLocaleTimeString();
+
+  // Update pillar health
+  ['market', 'economics', 'delivery', 'organization'].forEach(pillar => {
+    const dims = DIMENSIONS[pillar];
+    const avg = dims.reduce((sum, d) => sum + (STATE.dimensions[d.id]?.confidence || 0), 0) / dims.length;
+    document.getElementById(`health-${pillar}`).style.width = avg + '%';
+    document.getElementById(`health-${pillar}`).style.backgroundColor = avg < 50 ? '#ef4444' : avg < 80 ? '#eab308' : '#16a34a';
+    document.getElementById(`pct-${pillar}`).textContent = Math.round(avg);
+    document.getElementById(`lock-${pillar}`).textContent = avg >= 80 ? '🔒' : '🔓';
+  });
+}
+
+function switchTab(pillar) {
+  document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + pillar).style.display = 'block';
+  event.target.classList.add('active');
+}
+
+function exportPDF() {
+  const content = document.getElementById('main-app').innerHTML;
+  const element = document.createElement('div');
+  element.innerHTML = content;
+
+  html2pdf().set({margin: 10, filename: STATE.strategy.name + '.pdf'}).save(element);
+  showToast('Exported as PDF');
+}
+
+function exportJSON() {
+  const data = { strategy: STATE.strategy, dimensions: STATE.dimensions };
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = STATE.strategy.name + '.json';
+  a.click();
+  showToast('Exported as JSON');
+}
+
+function generateShareLink() {
+  const link = 'intent-studio://share/' + Math.random().toString(36).substr(2, 9);
+  navigator.clipboard.writeText(link);
+  showToast('Share link copied to clipboard');
+}
+
+function autoSave() {
+  localStorage.setItem('intentStudioDraft', JSON.stringify(STATE));
+  STATE.saved = true;
+}
+
+function undoChanges() {
+  if (STATE.historyIndex > 0) {
+    STATE.historyIndex--;
+    STATE.dimensions = JSON.parse(JSON.stringify(STATE.history[STATE.historyIndex]));
+    updateUI();
+    showToast('Undo');
+  }
+}
+
+function redoChanges() {
+  if (STATE.historyIndex < STATE.history.length - 1) {
+    STATE.historyIndex++;
+    STATE.dimensions = JSON.parse(JSON.stringify(STATE.history[STATE.historyIndex]));
+    updateUI();
+    showToast('Redo');
+  }
+}
+
+function backToLanding() {
+  autoSave();
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('landing-page').style.display = 'block';
+}
+
+function updateConfidenceLabel() {
+  const conf = parseInt(document.getElementById('confidence-slider').value);
+  const labels = ['Uncertain', 'Moderate', 'Confident', 'Validated'];
+  const label = conf < 33 ? labels[0] : conf < 66 ? labels[1] : conf < 90 ? labels[2] : labels[3];
+  document.getElementById('confidence-label').textContent = label + ' (' + conf + '%)';
+}
+
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = '✓ ' + message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function toggleCollapsible(el) {
+  el.nextElementSibling.classList.toggle('active');
+  el.querySelector('span:last-child').textContent = el.nextElementSibling.classList.contains('active') ? '▼' : '▶';
+}
+
+function findDimension(id) {
+  for (const dims of Object.values(DIMENSIONS)) {
+    const found = dims.find(d => d.id === id);
+    if (found) return found;
+  }
+  return {};
+}
+
+function showTemplates() {
+  document.getElementById('templates-modal').classList.add('active');
+}
+
+function showNextSteps(type) {
+  // Implementation for next steps flow
+}
+
+initializeApp();
+</script>
+</body>
+</html>

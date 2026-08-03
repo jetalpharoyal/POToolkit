@@ -1,0 +1,53 @@
+# Keel Phase 1 — Risk Register
+
+| ID | Domain | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|---|
+| RISK-001 | Web-Dashboard | The interactive code map (WD-006) rendering 2000+ L1 CodeNodes in a force-direct | HIGH | HIGH | Implement progressive graph loading from the start: load only module-level nodes |
+| RISK-002 | Web-Dashboard | The code map UX spec (tech-arch OQ-TA-08) is explicitly deferred. WD-006 is the  | HIGH | HIGH | Block WD-006 start on UX spec delivery (tracked as WD-OQ-01). Use the first spri |
+| RISK-003 | RE-Graph-L1 | typescript-language-server memory usage on large TypeScript codebases (2-4GB per | MEDIUM | HIGH | Benchmark LSP memory before sizing the Fargate task definition (RG-OQ-01). Imple |
+| RISK-004 | Reverse-Engineering | LLM-driven SemanticConcept generation in L2-005 produces conceptType=free-text o | MEDIUM | HIGH | Add a post-generation validation step in the concept generator (L2-005) that rej |
+| RISK-005 | Context-Library | Injection-scan LLM-judge is itself vulnerable to adversarial evasion — a careful | MEDIUM | HIGH | Layer the defences: pattern detection is a fast pre-filter; the LLM-judge adds s |
+| RISK-006 | Graph Query Service & Architec | The AaC graph-diff (GQ-008) produces false positives if the boundary model in th | MEDIUM | HIGH | Seed Phase 1 with a hand-verified AaC stub for the Keel codebase itself (dogfood |
+| RISK-007 | Model-Router-Governance | Monotonic taint propagation is implemented in two places: the Context Service mi | MEDIUM | HIGH | The OPA Rego policy is the authoritative source of the propagation rules. The Co |
+| RISK-008 | Web-Dashboard | The L2 certification write endpoint (PATCH /api/v1/graph/concepts/{conceptId}/ce | MEDIUM | HIGH | Raise WD-OQ-04 as a blocking cross-domain dependency at the start of planning. I |
+| RISK-009 | Integrations-Jira | Jira custom field ID for REQ-ID write-back (IJ-OQ-01) is per-site configuration  | MEDIUM | HIGH | Validate the custom field ID at onboarding step 1 by issuing a test Jira API cal |
+| RISK-010 | Testing, Observability, Infras | typescript-language-server and pyright LSP servers have high memory requirements | MEDIUM | HIGH | Set Fargate task memory for keel-re-ingestion to 8GB for Phase 1 (Keel's own cod |
+| RISK-011 | Testing, Observability, Infras | The Neo4j Enterprise licence requirement (OQ-TA-02) is unresolved. If a valid En | MEDIUM | HIGH | Treat Neo4j Enterprise licence acquisition as a pre-condition for QI-017 with a  |
+| RISK-012 | RE-Graph-L1 | The L1/L2 layer separation invariant (L1_ and L2_ Neo4j label namespaces must ne | LOW | HIGH | Add a Neo4j constraint ASSERT EXISTS(n.nodeId) FOR (n:L1_CodeNode) AND NOT EXIST |
+| RISK-013 | RE-Graph-L1 | The per-tenant Neo4j database selection at connection time (ADR-DM-001) requires | LOW | HIGH | The Graph Delta Writer must validate that the tenantId in the IngestionEvent mat |
+| RISK-014 | Context-Library | Embedding model governance (FR-ING-03a) requires tracking which vectors were gen | LOW | HIGH | Enforce that all vectors for a tenant must use the same dimensionality as the pi |
+| RISK-015 | Graph Query Service & Architec | The AaC impact analysis Cypher query (GQ-010) runs unbounded on tenants with dee | LOW | HIGH | The query is bounded at LIMIT 500 (from tech-arch §9 DM-OQ-09). Run it asynchron |
+| RISK-016 | Graph Query Service & Architec | Tenant isolation at the Neo4j connection level (per-database routing in GQ-002)  | LOW | HIGH | Use tenantId UUID (not slug) as the Neo4j database name suffix. Slug is mutable; |
+| RISK-017 | Model-Router-Governance | OPA taint egress check adds synchronous latency to every model dispatch. At 500m | LOW | HIGH | OPA sidecar runs as a localhost sidecar container (no network hop). Stateless ev |
+| RISK-018 | Model-Router-Governance | The AgentRole capability object (structural privilege enforcement per FR-GOV-08) | LOW | HIGH | Implement the capability object using TypeScript discriminated unions: each Agen |
+| RISK-019 | Model-Router-Governance | The BypassEvent and DeclassificationEvent tables are append-only by policy but n | LOW | HIGH | Grant only INSERT and SELECT privileges to the application database role on bypa |
+| RISK-020 | Tenant-Auth-Ops | Per-tenant Neo4j database provisioning at scale: Neo4j Enterprise supports ~1000 | LOW | HIGH | Confirm Neo4j Enterprise licence and per-cluster database limit in TA-003 spike. |
+| RISK-021 | Tenant-Auth-Ops | Degraded-mode cache staleness: if Neo4j is down for longer than the cache TTL (1 | LOW | HIGH | Cache TTLs are deliberately short. For secrets-regex patterns (which change rare |
+| RISK-022 | Web-Dashboard | JWT stored in httpOnly cookies requires careful CSRF protection. A misconfigured | LOW | HIGH | Use Next.js Server Actions (which have built-in CSRF origin checking in Next.js  |
+| RISK-023 | VSCode-MCP | The @modelcontextprotocol/sdk is a relatively new library (2024). Breaking chang | LOW | HIGH | Pin the @modelcontextprotocol/sdk version in both package.json files (no ^ or ~  |
+| RISK-024 | Integrations-Jira | WritebackService (IJ-007) writes to Jira tickets on behalf of a Keel service acc | LOW | HIGH | Write to Jira one item at a time with per-item error handling (never bulk update |
+| RISK-025 | Reverse-Engineering | High volume of low-confidence SemanticConcepts (certificationState=inferred-low- | HIGH | MEDIUM | Implement a retention policy for inferred-low-confidence concepts: after 90 days |
+| RISK-026 | VSCode-MCP | VS Code E2E tests with @vscode/test-electron are notoriously flaky in headless C | HIGH | MEDIUM | Run E2E tests on ubuntu-latest with xvfb-run wrapper in CI. Isolate E2E into a s |
+| RISK-027 | RE-Graph-L1 | GitHub API rate limits (5000 req/hr for GitHub App) can throttle diff computatio | MEDIUM | MEDIUM | Implement GitHub API call counting per tenant per hour in the Git Integration La |
+| RISK-028 | RE-Graph-L1 | Secret scrub (RG-010) using regex + entropy analysis produces false positives on | MEDIUM | MEDIUM | Use a two-pass approach: (1) exact-pattern matching for known secret formats (AW |
+| RISK-029 | Reverse-Engineering | Back-translation test execution via OCI containers (L2-008) has a hard 5-minute  | MEDIUM | MEDIUM | Pre-bake the OCI container images with project dependencies already installed (L |
+| RISK-030 | Context-Library | Conflict detection between same-tier certified entries may produce false positiv | MEDIUM | MEDIUM | Use a two-stage filter (cosine similarity threshold + semantic negation signal d |
+| RISK-031 | Graph Query Service & Architec | pgvector semantic search query latency exceeds 500ms p99 as the CodeNode embeddi | MEDIUM | MEDIUM | Use hnsw index (already specified in ADR-TA-004/DM-OQ-04) with m=16, ef_construc |
+| RISK-032 | Model-Router-Governance | The circuit breaker is in-process per Fargate task. With 2-8 model-router tasks  | MEDIUM | MEDIUM | In Phase 1 with one primary provider, this is acceptable: each task will open it |
+| RISK-033 | Tenant-Auth-Ops | Dual-authorisation deadlock on offboarding: if a tenant has only one Platform Ad | MEDIUM | MEDIUM | Require at minimum two active HumanRoleAssignment records with platform-admin or |
+| RISK-034 | Tenant-Auth-Ops | Measurement plane data gap: lifecycle and DORA metrics depend on external system | MEDIUM | MEDIUM | Each configured Metric definition includes an expectedFrequency (e.g. 'daily').  |
+| RISK-035 | Web-Dashboard | The onboarding wizard (WD-012) state is owned by a TenantOnboardingStatus Postgr | MEDIUM | MEDIUM | Track WD-OQ-03 as a hard dependency before WD-012 starts. Implement a contract t |
+| RISK-036 | VSCode-MCP | The anti-duplication warning debounce strategy using onDidChangeTextDocument wit | MEDIUM | MEDIUM | Set the similarity score threshold conservatively at 0.85 for Phase 1 (higher th |
+| RISK-037 | VSCode-MCP | The extension must be distributed as a .vsix via internal download rather than t | MEDIUM | MEDIUM | Provide a one-line install script (curl | bash) that downloads the .vsix and run |
+| RISK-038 | Integrations-Jira | Jira API rate limits (Jira Cloud default: 10 requests/second per OAuth token) co | MEDIUM | MEDIUM | Implement exponential back-off with jitter on 429 responses (IJ-003, IJ-AC012).  |
+| RISK-039 | Integrations-Jira | A conflict inbox that is never actioned will grow as human-required conflicts ac | MEDIUM | MEDIUM | Apply the FR-GOV-06 escalation ladder to conflict inbox items: notify owner afte |
+| RISK-040 | Testing, Observability, Infras | The integration between the OTel Collector and Dynatrace (QI-012) has an externa | MEDIUM | MEDIUM | Implement a CloudWatch Logs fallback exporter in the OTel Collector config along |
+| RISK-041 | Reverse-Engineering | The L2 harvesting pipeline (L2-012) runs asynchronously after each L1 ingestion. | LOW | MEDIUM | Add a per-appId mutex in the ingestion event queue that prevents a second L2 pip |
+| RISK-042 | Context-Library | pgvector hnsw index rebuild is an offline, read-blocking operation. At larger co | LOW | MEDIUM | Phase 1 pilot volume (Keel dogfood context library) is small enough that index b |
+| RISK-043 | Tenant-Auth-Ops | OIDC JWKS caching introduces a stale-key window: if a tenant rotates their signi | LOW | MEDIUM | On any 401 response from downstream services (indicating the JWT is being reject |
+| RISK-044 | Integrations-Jira | The traceability broken-link checker (IJ-010) runs Cypher graph queries that cou | LOW | MEDIUM | Run the broken-link check as an async scheduled job (not inline on API requests) |
+| RISK-045 | Testing, Observability, Infras | Secrets management in CI is fragile: if the GitHub Actions secrets (AWS_ACCESS_K | LOW | MEDIUM | Use AWS OIDC federation for GitHub Actions (no long-lived AWS credentials in Git |
+| RISK-046 | Testing, Observability, Infras | The npm workspaces monorepo structure (QI-001 through QI-004) can cause non-obvi | LOW | MEDIUM | Add dependency-cruiser to ci.yml as a separate stage that enforces the rule: ser |
+| RISK-047 | Reverse-Engineering | The organic async certification UX (L2-S004, L2-S009) may result in important hi | MEDIUM | LOW | Surface high blast_radius + inferred-low-confidence concepts as a prioritised ad |
+| RISK-048 | VSCode-MCP | MCP Server acts as a thin proxy over the API Gateway. If the API Gateway is unav | MEDIUM | LOW | The extension degrades gracefully per VS-AC016 (file save is never blocked; stat |
+| RISK-049 | Context-Library | The atomic vector swap (new embedding confirmed before old tombstone) requires a | LOW | LOW | Make the swap idempotent: the Neo4j write is a MERGE operation keyed on (entryId |

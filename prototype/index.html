@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keel — AI-PDLC Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-content { background: white; border-radius: 8px; padding: 24px; max-width: 600px; max-height: 80vh; overflow-y: auto; }
+    .confidence-slider { width: 100%; height: 8px; border-radius: 4px; appearance: none; background: linear-gradient(to right, #ef4444, #f59e0b, #22c55e); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50">
+
+<div class="flex h-screen gap-0">
+  <!-- SIDEBAR -->
+  <div class="w-64 bg-slate-900 text-slate-100 flex flex-col">
+    <div class="p-4 border-b border-slate-800">
+      <div class="text-xl font-bold">⚓ Keel</div>
+      <div class="text-xs text-slate-400 mt-1">AI-PDLC Platform</div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2">DASHBOARDS</div>
+      <a href="#home" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Home</a>
+      <a href="#admin" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Platform Admin</a>
+      <a href="#setup" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Tenant Setup</a>
+
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2 mt-4">CODE INTELLIGENCE</div>
+      <a href="#codemap" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Code Map</a>
+      <a href="#inspector" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">L1/L2 Inspector</a>
+      <a href="#drift" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Drift Details</a>
+
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2 mt-4">GOVERNANCE</div>
+      <a href="#controls" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Blocking Controls</a>
+      <a href="#bypass" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Bypass Ledger</a>
+      <a href="#trust" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Trust Tiers</a>
+
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2 mt-4">EXECUTION</div>
+      <a href="#coverage" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Test Coverage</a>
+      <a href="#cve" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">CVE Posture</a>
+      <a href="#modernisation" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Modernisation</a>
+
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2 mt-4">OPERATIONS</div>
+      <a href="#notifications" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Notifications</a>
+      <a href="#audit" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Audit Logs</a>
+      <a href="#settings" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Settings</a>
+
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2 mt-4">PRODUCT DEVELOPMENT</div>
+      <a href="#intent" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Intent Studio</a>
+      <a href="#grill" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Grill-Me</a>
+      <a href="#build" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Build</a>
+      <a href="#release" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Release Readiness</a>
+
+      <div class="text-xs font-semibold text-slate-500 px-2 py-2 mt-4">INTEGRATIONS</div>
+      <a href="#jira" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">Jira Sync</a>
+      <a href="#github" class="block px-3 py-2 rounded text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800">GitHub Stats</a>
+    </nav>
+
+    <div class="p-3 border-t border-slate-800 text-xs">
+      <div class="font-medium">Sean Lewis</div>
+      <div class="text-slate-400">Platform Admin</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="flex-1 overflow-y-auto bg-slate-50 p-8">
+    <!-- HOME DASHBOARD -->
+    <div id="home" class="page">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Home Dashboard</h1>
+      <p class="text-slate-600 mb-8">Your platform's health at a glance. Monitor tenants, repo freshness, graph status, and critical advisories.</p>
+      <div class="grid grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+          <div class="text-slate-600 text-sm font-medium">Active Tenants</div>
+          <div class="text-3xl font-bold text-slate-900 mt-2">12</div>
+          <div class="text-xs text-slate-500 mt-1">2 onboarding</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+          <div class="text-slate-600 text-sm font-medium">Total Repos</div>
+          <div class="text-3xl font-bold text-slate-900 mt-2">487</div>
+          <div class="text-xs text-slate-500 mt-1">18 syncing now</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-amber-500">
+          <div class="text-slate-600 text-sm font-medium">Stale Graphs</div>
+          <div class="text-3xl font-bold text-slate-900 mt-2">3</div>
+          <div class="text-xs text-slate-500 mt-1">Max age: 8h</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+          <div class="text-slate-600 text-sm font-medium">Critical Blocks</div>
+          <div class="text-3xl font-bold text-slate-900 mt-2">1</div>
+          <div class="text-xs text-slate-500 mt-1">CVE breach</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Recent Activity</h2>
+        <div class="space-y-3">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div>
+              <div class="font-medium text-slate-900">Acme Web pushed to main</div>
+              <div class="text-xs text-slate-500">Re-ingested: 2,347 nodes</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Done</span>
+          </div>
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div>
+              <div class="font-medium text-slate-900">GraphStale alert: payment-service</div>
+              <div class="text-xs text-slate-500">No push in 14 hours</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Warn</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-medium text-slate-900">Jira sync conflict resolved</div>
+              <div class="text-xs text-slate-500">REQ-2847 field mapping</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Fixed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATFORM ADMIN DASHBOARD -->
+    <div id="admin" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Platform Admin Dashboard</h1>
+      <p class="text-slate-600 mb-8">Tenant oversight, governance events, system health, and audit activity across all tenants.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Total Tenants</div>
+          <div class="text-3xl font-bold mt-2">12</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Governance Events (7d)</div>
+          <div class="text-3xl font-bold mt-2">47</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">System Health</div>
+          <div class="text-2xl font-bold mt-2 text-green-600">99.8%</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Tenant Health Overview</h2>
+        <table class="w-full text-sm">
+          <thead class="border-b"><tr><th class="text-left py-2">Tenant</th><th class="text-left">Repos</th><th class="text-left">Graph Age</th><th>Status</th></tr></thead>
+          <tbody class="space-y-2">
+            <tr class="border-b"><td><div class="font-medium">Acme Corp</div></td><td>487</td><td>2 hours</td><td><span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Healthy</span></td></tr>
+            <tr class="border-b"><td><div class="font-medium">TechFlow Inc</div></td><td>156</td><td>4 hours</td><td><span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Healthy</span></td></tr>
+            <tr><td><div class="font-medium">DataSys Labs</div></td><td>89</td><td>22 hours</td><td><span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Warning</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TENANT SETUP -->
+    <div id="setup" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Tenant Onboarding</h1>
+      <p class="text-slate-600 mb-8">Step-by-step setup workflow for new tenants with progress tracking and validation.</p>
+      <div class="bg-white rounded-lg shadow p-6 max-w-2xl">
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex items-center justify-center w-8 h-8 rounded-full bg-green-500 text-white font-bold text-sm">✓</div>
+            <div><div class="font-medium text-slate-900">1. Create Tenant Account</div><div class="text-xs text-slate-500">Completed 2 days ago</div></div>
+          </div>
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex items-center justify-center w-8 h-8 rounded-full bg-green-500 text-white font-bold text-sm">✓</div>
+            <div><div class="font-medium text-slate-900">2. Install GitHub App</div><div class="text-xs text-slate-500">Completed yesterday</div></div>
+          </div>
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-500 text-white font-bold text-sm">3</div>
+            <div><div class="font-medium text-slate-900">3. Enroll Repositories</div><div class="text-xs text-slate-500">In progress — 24 of 47 repos scanned</div></div>
+          </div>
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-300 text-slate-600 font-bold text-sm">4</div>
+            <div><div class="font-medium text-slate-900">4. Configure Jira Integration</div><div class="text-xs text-slate-500">Pending</div></div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-300 text-slate-600 font-bold text-sm">5</div>
+            <div><div class="font-medium text-slate-900">5. Team Training & Go-Live</div><div class="text-xs text-slate-500">Pending</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODE MAP -->
+    <div id="codemap" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Code Map</h1>
+      <p class="text-slate-600 mb-8">Navigate your codebase's structure and dependencies. Click nodes to inspect details, hover for path summary.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Total CodeNodes</div>
+          <div class="text-3xl font-bold">12,847</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Coverage</div>
+          <div class="text-3xl font-bold">96%</div>
+          <div class="text-xs text-slate-500">2 languages unsupported</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Last Updated</div>
+          <div class="text-lg font-bold">2 hours ago</div>
+        </div>
+      </div>
+      <div class="bg-slate-100 rounded p-8 text-center text-slate-500">
+        <p class="text-3xl mb-4">🗺️</p>
+        <p>Interactive code graph visualization would render here.</p>
+        <p class="text-sm mt-2">In production: force-directed D3 layout with 12,000+ nodes</p>
+      </div>
+    </div>
+
+    <!-- L1/L2 INSPECTOR -->
+    <div id="inspector" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">L1/L2 Inspector</h1>
+      <p class="text-slate-600 mb-8">Examine and certify code insights. Review L1 deterministic facts and L2 semantic hypotheses with evidence sources and confidence scores.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">L1 Nodes (Verified)</div>
+          <div class="text-3xl font-bold text-green-600">12,847</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">L2 Concepts (Certified)</div>
+          <div class="text-3xl font-bold text-blue-600">342</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Avg Confidence</div>
+          <div class="text-3xl font-bold">87.2%</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Recent L2 Hypothesis</h2>
+        <div class="space-y-4">
+          <div class="border-l-4 border-blue-500 pl-4 py-2">
+            <div class="font-medium text-slate-900">API Gateway Pattern in payment-service</div>
+            <div class="text-sm text-slate-600 mb-2">Semantic concept linking 3 service classes with shared middleware</div>
+            <div class="flex items-center gap-4 text-xs">
+              <span class="text-slate-500">Confidence: <strong class="text-slate-900">91%</strong></span>
+              <span class="text-slate-500">Evidence: <strong class="text-slate-900">5 sources</strong></span>
+              <button class="px-2 py-1 rounded bg-blue-50 text-blue-600 font-medium hover:bg-blue-100">Certify</button>
+            </div>
+          </div>
+          <div class="border-l-4 border-amber-500 pl-4 py-2">
+            <div class="font-medium text-slate-900">Repository Pattern in auth-service</div>
+            <div class="text-sm text-slate-600 mb-2">Data access abstraction across UserRepo, RoleRepo, SessionRepo</div>
+            <div class="flex items-center gap-4 text-xs">
+              <span class="text-slate-500">Confidence: <strong class="text-slate-900">74%</strong></span>
+              <span class="text-slate-500">Evidence: <strong class="text-slate-900">3 sources</strong></span>
+              <button class="px-2 py-1 rounded bg-amber-50 text-amber-600 font-medium hover:bg-amber-100">Review</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRIFT DETAILS -->
+    <div id="drift" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Drift Details</h1>
+      <p class="text-slate-600 mb-8">Review architecture violations where code diverged from AaC (Architecture-as-Code) specifications. See violations, evidence, and recommended fixes.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+          <div class="text-slate-600 text-sm">Active Violations</div>
+          <div class="text-3xl font-bold text-red-600">2</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-amber-500">
+          <div class="text-slate-600 text-sm">Warnings</div>
+          <div class="text-3xl font-bold text-amber-600">5</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+          <div class="text-slate-600 text-sm">Fixed (7d)</div>
+          <div class="text-3xl font-bold text-green-600">8</div>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <div class="font-bold text-slate-900">Violation: Cross-tier dependency in payment-service</div>
+              <div class="text-sm text-slate-600">API layer directly imports from DB layer (AaC forbids this)</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded">CRITICAL</span>
+          </div>
+          <div class="bg-slate-900 text-slate-100 p-3 rounded font-mono text-xs mb-3 overflow-x-auto">
+// src/api/routes.ts (line 42)<br/>
+import {db} from '../db/connection' // ❌ Violates AaC
+          </div>
+          <div class="text-sm text-slate-600 mb-3">
+            <strong>Recommended Fix:</strong> Extract database queries into a service layer, import that instead.
+          </div>
+          <button class="px-3 py-1 text-sm font-medium rounded bg-blue-50 text-blue-600 hover:bg-blue-100">Generate PR</button>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-amber-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <div class="font-bold text-slate-900">Warning: Undocumented public API endpoint</div>
+              <div class="text-sm text-slate-600">GET /api/internal/stats exposed but marked internal</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-amber-100 text-amber-800 rounded">WARN</span>
+          </div>
+          <button class="px-3 py-1 text-sm font-medium rounded bg-blue-50 text-blue-600 hover:bg-blue-100">Investigate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCKING CONTROLS -->
+    <div id="controls" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Blocking Controls</h1>
+      <p class="text-slate-600 mb-8">Deployment blockers enforced by the governance model. These gates prevent pushing code that violates security or coverage thresholds.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+          <div class="text-slate-600 text-sm">Passing Gates</div>
+          <div class="text-3xl font-bold text-green-600">8/11</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+          <div class="text-slate-600 text-sm">Blocking Now</div>
+          <div class="text-3xl font-bold text-red-600">1</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-amber-500">
+          <div class="text-slate-600 text-sm">SLA Alert (24h)</div>
+          <div class="text-3xl font-bold text-amber-600">2</div>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-red-500">
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-medium text-slate-900">🔒 CVE Threshold Breached</div>
+              <div class="text-sm text-slate-600">1 critical CVE detected in dependencies</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-red-600 font-bold">BLOCKING</div>
+              <div class="text-xs text-slate-500">SLA: 24h</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-amber-500">
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-medium text-slate-900">⏱️ Test Coverage Below Threshold</div>
+              <div class="text-sm text-slate-600">Coverage at 72%, required 80% for this service</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-amber-600 font-bold">ADVISORY</div>
+              <div class="text-xs text-slate-500">SLA: 48h</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-green-500">
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="font-medium text-slate-900">✓ Security Scan Passed</div>
+              <div class="text-sm text-slate-600">No vulnerable dependencies</div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BYPASS LEDGER -->
+    <div id="bypass" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Bypass Ledger</h1>
+      <p class="text-slate-600 mb-8">Complete audit trail of all governance overrides and policy exceptions approved by team leads or architects.</p>
+      <table class="w-full bg-white rounded-lg shadow overflow-hidden">
+        <thead class="bg-slate-50 border-b"><tr class="text-left"><th class="p-4 font-semibold text-slate-900">Control</th><th class="p-4 font-semibold text-slate-900">Actor</th><th class="p-4 font-semibold text-slate-900">Justification</th><th class="p-4 font-semibold text-slate-900">When</th><th class="p-4 font-semibold text-slate-900">Expires</th></tr></thead>
+        <tbody>
+          <tr class="border-b hover:bg-slate-50">
+            <td class="p-4"><span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded">CVE Threshold</span></td>
+            <td class="p-4">Alice Chen (Lead)</td>
+            <td class="p-4"><div class="text-sm">Patch in dev, deploying today</div></td>
+            <td class="p-4"><div class="text-xs text-slate-500">Jun 24, 14:32</div></td>
+            <td class="p-4"><div class="text-xs font-medium">Jun 27</div></td>
+          </tr>
+          <tr class="border-b hover:bg-slate-50">
+            <td class="p-4"><span class="px-2 py-1 text-xs font-semibold bg-amber-100 text-amber-800 rounded">Coverage Threshold</span></td>
+            <td class="p-4">Bob Martinez (Arch)</td>
+            <td class="p-4"><div class="text-sm">New feature, adding tests next sprint</div></td>
+            <td class="p-4"><div class="text-xs text-slate-500">Jun 22, 09:15</div></td>
+            <td class="p-4"><div class="text-xs font-medium">Jul 6</div></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="p-4"><span class="px-2 py-1 text-xs font-semibold bg-amber-100 text-amber-800 rounded">Lint Waiver</span></td>
+            <td class="p-4">Carol Swift (Lead)</td>
+            <td class="p-4"><div class="text-sm">Legacy code, refactoring planned Q3</div></td>
+            <td class="p-4"><div class="text-xs text-slate-500">Jun 20, 16:48</div></td>
+            <td class="p-4"><div class="text-xs font-medium">Jul 4</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TRUST TIERS -->
+    <div id="trust" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Trust Tiers</h1>
+      <p class="text-slate-600 mb-8">Team reputation model tracking deployment velocity, change failure rate, and incident response. Tiers unlock faster review cycles and lower friction.</p>
+      <div class="space-y-4">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <div class="font-bold text-slate-900">⭐ TRUSTED — Platform Team</div>
+              <div class="text-sm text-slate-600">Proven track record of zero-incident deployments</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">Active</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div><span class="text-slate-600">DORA Lead Time:</span> <strong>2h 30m</strong></div>
+            <div><span class="text-slate-600">Change Failure Rate:</span> <strong>0.8%</strong></div>
+            <div><span class="text-slate-600">Reached:</span> <strong>12 weeks ago</strong></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <div class="font-bold text-slate-900">⚡ ESTABLISHED — Payment Service Team</div>
+              <div class="text-sm text-slate-600">Consistent quality with occasional incidents</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded">Active</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div><span class="text-slate-600">DORA Lead Time:</span> <strong>5h 15m</strong></div>
+            <div><span class="text-slate-600">Change Failure Rate:</span> <strong>3.2%</strong></div>
+            <div><span class="text-slate-600">Reached:</span> <strong>4 weeks ago</strong></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-slate-400">
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <div class="font-bold text-slate-900">🆕 NEW — Data Science Team</div>
+              <div class="text-sm text-slate-600">Recently onboarded, building trust</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-slate-100 text-slate-800 rounded">2 weeks</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div><span class="text-slate-600">Deployments:</span> <strong>3</strong></div>
+            <div><span class="text-slate-600">Incidents:</span> <strong>0</strong></div>
+            <div><span class="text-slate-600">Progress:</span> <strong>25% → ESTABLISHED</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEST COVERAGE -->
+    <div id="coverage" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Test Coverage</h1>
+      <p class="text-slate-600 mb-8">11-layer test breakdown showing coverage by requirement type, test level, and execution status. Hover to drill into specific requirements.</p>
+      <div class="grid grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Unit Tests</div>
+          <div class="text-3xl font-bold">847</div>
+          <div class="text-xs text-green-600">94% pass</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Integration Tests</div>
+          <div class="text-3xl font-bold">234</div>
+          <div class="text-xs text-green-600">100% pass</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">E2E Tests</div>
+          <div class="text-3xl font-bold">42</div>
+          <div class="text-xs text-amber-600">88% pass</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Code Coverage</div>
+          <div class="text-3xl font-bold">82%</div>
+          <div class="text-xs">Target: 80%</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="font-bold text-slate-900 mb-4">Coverage by Requirement Layer</h2>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3"><div class="w-40 text-sm font-medium">Auth & Access</div><div class="flex-1 bg-slate-200 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 96%"></div></div><span class="text-xs text-slate-600">96%</span></div>
+          <div class="flex items-center gap-3"><div class="w-40 text-sm font-medium">Data Ingestion</div><div class="flex-1 bg-slate-200 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 89%"></div></div><span class="text-xs text-slate-600">89%</span></div>
+          <div class="flex items-center gap-3"><div class="w-40 text-sm font-medium">Graph Query</div><div class="flex-1 bg-slate-200 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 78%"></div></div><span class="text-xs text-slate-600">78%</span></div>
+          <div class="flex items-center gap-3"><div class="w-40 text-sm font-medium">Governance</div><div class="flex-1 bg-slate-200 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 72%"></div></div><span class="text-xs text-slate-600">72%</span></div>
+          <div class="flex items-center gap-3"><div class="w-40 text-sm font-medium">Jira Sync</div><div class="flex-1 bg-slate-200 rounded-full h-2"><div class="bg-amber-500 h-2 rounded-full" style="width: 65%"></div></div><span class="text-xs text-slate-600">65%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CVE POSTURE -->
+    <div id="cve" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">CVE Posture</h1>
+      <p class="text-slate-600 mb-8">Vulnerability detection and remediation status. Auto-generated fix PRs track remediation progress with SLA timers and escalations.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+          <div class="text-slate-600 text-sm">Critical CVEs</div>
+          <div class="text-3xl font-bold text-red-600">1</div>
+          <div class="text-xs text-red-600">SLA: 2h remaining</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-amber-500">
+          <div class="text-slate-600 text-sm">High CVEs</div>
+          <div class="text-3xl font-bold text-amber-600">3</div>
+          <div class="text-xs text-amber-600">SLA: 48h remaining</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+          <div class="text-slate-600 text-sm">Auto-Fix PRs</div>
+          <div class="text-3xl font-bold">4</div>
+          <div class="text-xs text-blue-600">2 ready for review</div>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-red-500">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="font-bold text-slate-900">CVE-2024-12847 — log4j RCE</div>
+              <div class="text-sm text-slate-600">Affects payment-service dependency tree</div>
+              <div class="text-xs text-slate-500 mt-1">Auto-fix PR: <a href="#" class="text-blue-600 hover:underline">#4821</a> awaiting review</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded">CRITICAL</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-amber-500">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="font-bold text-slate-900">CVE-2024-11045 — jQuery DOM XSS</div>
+              <div class="text-sm text-slate-600">Affects frontend dependencies</div>
+              <div class="text-xs text-slate-500 mt-1">Auto-fix PR: <a href="#" class="text-blue-600 hover:underline">#4819</a> merged, deploying</div>
+            </div>
+            <span class="px-2 py-1 text-xs font-semibold bg-amber-100 text-amber-800 rounded">HIGH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODERNISATION -->
+    <div id="modernisation" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Modernisation</h1>
+      <p class="text-slate-600 mb-8">Component migration tracking with team ownership, exclusive windows, and progress metrics. Identify conflicts and acceleration opportunities.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Active Claims</div>
+          <div class="text-3xl font-bold">7</div>
+          <div class="text-xs text-slate-500">3 at risk</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Completed</div>
+          <div class="text-3xl font-bold">12</div>
+          <div class="text-xs text-slate-500">89% of Phase 1</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Conflicts</div>
+          <div class="text-3xl font-bold text-red-600">1</div>
+          <div class="text-xs text-red-600">Auth service overlap</div>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex justify-between items-start mb-2">
+            <div><div class="font-medium text-slate-900">Payment Service v2 Migration</div></div>
+            <span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">On Track</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm mb-2">
+            <div>Team: Platform Team</div>
+            <div class="text-slate-500">Window: Jun 20 — Jul 10</div>
+            <div class="text-slate-500">Remaining: 14 days</div>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 72%"></div></div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex justify-between items-start mb-2">
+            <div><div class="font-medium text-slate-900">Auth Service Refactor</div></div>
+            <span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded">Conflict!</span>
+          </div>
+          <div class="text-sm text-red-600 mb-2">⚠️ Data Science team also claimed auth-service (same window)</div>
+          <button class="px-2 py-1 text-xs rounded bg-red-50 text-red-600 font-medium hover:bg-red-100">Resolve Conflict</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="notifications" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Notifications</h1>
+      <p class="text-slate-600 mb-8">Real-time advisory alerts for stale graphs, sync conflicts, escalations, and policy violations. Manage and dismiss notifications here.</p>
+      <div class="space-y-3">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
+          <div class="text-red-600 font-bold text-xl mt-1">⚠️</div>
+          <div class="flex-1">
+            <div class="font-medium text-red-900">CVE Threshold Breached — 1 Critical</div>
+            <div class="text-sm text-red-800">SLA: 2h remaining. Auto-fix PR #4821 awaiting review.</div>
+          </div>
+          <button class="text-xs text-red-600 hover:underline">Dismiss</button>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3">
+          <div class="text-amber-600 font-bold text-xl mt-1">⏱️</div>
+          <div class="flex-1">
+            <div class="font-medium text-amber-900">GraphStale Alert — payment-service</div>
+            <div class="text-sm text-amber-800">No push in 22 hours. Last successful ingest: Jun 24 14:30.</div>
+          </div>
+          <button class="text-xs text-amber-600 hover:underline">Dismiss</button>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start gap-3">
+          <div class="text-blue-600 font-bold text-xl mt-1">ℹ️</div>
+          <div class="flex-1">
+            <div class="font-medium text-blue-900">Jira Sync Conflict — REQ-2847</div>
+            <div class="text-sm text-blue-800">Field mapping mismatch detected. Manual review required.</div>
+          </div>
+          <button class="text-xs text-blue-600 hover:underline">Resolve</button>
+        </div>
+        <div class="bg-green-50 border border-green-200 rounded-lg p-4 flex items-start gap-3">
+          <div class="text-green-600 font-bold text-xl mt-1">✓</div>
+          <div class="flex-1">
+            <div class="font-medium text-green-900">Release v1.2.0 Passed All Gates</div>
+            <div class="text-sm text-green-800">Deployed to staging 15 minutes ago.</div>
+          </div>
+          <button class="text-xs text-green-600 hover:underline">Dismiss</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT LOGS -->
+    <div id="audit" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Audit Logs</h1>
+      <p class="text-slate-600 mb-8">Complete activity history for this tenant. See who did what, when, and with what outcome. Searchable and exportable for compliance.</p>
+      <table class="w-full bg-white rounded-lg shadow overflow-hidden">
+        <thead class="bg-slate-50 border-b"><tr class="text-left"><th class="p-4 font-semibold text-slate-900">Timestamp</th><th class="p-4 font-semibold text-slate-900">Actor</th><th class="p-4 font-semibold text-slate-900">Action</th><th class="p-4 font-semibold text-slate-900">Resource</th><th class="p-4 font-semibold text-slate-900">Outcome</th></tr></thead>
+        <tbody>
+          <tr class="border-b hover:bg-slate-50"><td class="p-4 text-xs text-slate-500">Jun 25, 14:32</td><td class="p-4 text-sm">Alice Chen</td><td class="p-4 text-sm">bypass.create</td><td class="p-4 text-sm">CVE Threshold</td><td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+          <tr class="border-b hover:bg-slate-50"><td class="p-4 text-xs text-slate-500">Jun 25, 10:15</td><td class="p-4 text-sm">Bob Martinez</td><td class="p-4 text-sm">release.deploy</td><td class="p-4 text-sm">v1.1.5</td><td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+          <tr class="border-b hover:bg-slate-50"><td class="p-4 text-xs text-slate-500">Jun 24, 16:48</td><td class="p-4 text-sm">Carol Swift</td><td class="p-4 text-sm">audit.export</td><td class="p-4 text-sm">7-day logs</td><td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+          <tr class="border-b hover:bg-slate-50"><td class="p-4 text-xs text-slate-500">Jun 24, 14:30</td><td class="p-4 text-sm">System</td><td class="p-4 text-sm">ingest.complete</td><td class="p-4 text-sm">payment-service</td><td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+          <tr class="hover:bg-slate-50"><td class="p-4 text-xs text-slate-500">Jun 24, 09:22</td><td class="p-4 text-sm">Admin User</td><td class="p-4 text-sm">config.update</td><td class="p-4 text-sm">Rate Limit</td><td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settings" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Settings</h1>
+      <p class="text-slate-600 mb-8">Tenant-wide configuration including governance SLAs, rate limits, timezone, and context library scope. Changes are audited.</p>
+      <div class="max-w-2xl space-y-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="font-bold text-slate-900 mb-4">Governance & SLAs</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center pb-3 border-b">
+              <label class="text-slate-700 text-sm">Critical CVE SLA</label>
+              <input type="text" value="24 hours" class="border border-slate-300 rounded px-2 py-1 text-sm" />
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b">
+              <label class="text-slate-700 text-sm">High CVE SLA</label>
+              <input type="text" value="72 hours" class="border border-slate-300 rounded px-2 py-1 text-sm" />
+            </div>
+            <div class="flex justify-between items-center">
+              <label class="text-slate-700 text-sm">Coverage Threshold</label>
+              <input type="text" value="80%" class="border border-slate-300 rounded px-2 py-1 text-sm" />
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="font-bold text-slate-900 mb-4">API & Rate Limits</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center pb-3 border-b">
+              <label class="text-slate-700 text-sm">Default Rate Limit</label>
+              <input type="text" value="1,000 req/min" class="border border-slate-300 rounded px-2 py-1 text-sm" />
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b">
+              <label class="text-slate-700 text-sm">Ingestion Limit</label>
+              <input type="text" value="500 repos/hour" class="border border-slate-300 rounded px-2 py-1 text-sm" />
+            </div>
+            <div class="flex justify-between items-center">
+              <label class="text-slate-700 text-sm">Webhook Timeout</label>
+              <input type="text" value="30 seconds" class="border border-slate-300 rounded px-2 py-1 text-sm" />
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="font-bold text-slate-900 mb-4">Regional & Context</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center pb-3 border-b">
+              <label class="text-slate-700 text-sm">Timezone</label>
+              <select class="border border-slate-300 rounded px-2 py-1 text-sm"><option>America/Los_Angeles</option></select>
+            </div>
+            <div class="flex justify-between items-center">
+              <label class="text-slate-700 text-sm">Context Scope</label>
+              <select class="border border-slate-300 rounded px-2 py-1 text-sm"><option>Enterprise + Application</option></select>
+            </div>
+          </div>
+        </div>
+        <button class="px-4 py-2 bg-blue-600 text-white rounded font-medium hover:bg-blue-700">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- JIRA SYNC -->
+    <div id="jira" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Jira Sync Status</h1>
+      <p class="text-slate-600 mb-8">Bidirectional ticket system integration health. Monitor field mapping, sync status, and resolve conflicts between Keel and Jira.</p>
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Last Sync</div>
+          <div class="text-2xl font-bold">5m ago</div>
+          <div class="text-xs text-green-600">✓ Healthy</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Synced Items</div>
+          <div class="text-2xl font-bold">2,847</div>
+          <div class="text-xs text-slate-500">This tenant</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm">Conflicts</div>
+          <div class="text-2xl font-bold text-amber-600">1</div>
+          <div class="text-xs text-amber-600">Requires review</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="font-bold text-slate-900 mb-4">Field Mapping</h2>
+        <table class="w-full text-sm">
+          <thead class="border-b"><tr><th class="text-left p-2">Jira Field</th><th class="text-left p-2">Keel Field</th><th class="text-left p-2">Sync Direction</th><th class="text-left p-2">Status</th></tr></thead>
+          <tbody>
+            <tr class="border-b"><td class="p-2">Summary</td><td class="p-2">title</td><td class="p-2">← →</td><td class="p-2"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+            <tr class="border-b"><td class="p-2">customfield_10042</td><td class="p-2">req_id</td><td class="p-2">→</td><td class="p-2"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+            <tr><td class="p-2">Status</td><td class="p-2">state</td><td class="p-2">← →</td><td class="p-2"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">OK</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-6">
+        <div class="font-bold text-amber-900 mb-2">⚠️ Conflict: REQ-2847 Field Mismatch</div>
+        <div class="text-sm text-amber-800 mb-3">Jira issue summary was updated directly; Keel title differs.</div>
+        <div class="text-sm text-slate-600 mb-4">
+          <strong>Jira:</strong> "Update auth middleware for new protocols"<br/>
+          <strong>Keel:</strong> "Middleware: auth protocol support"
+        </div>
+        <button class="px-3 py-1 text-sm font-medium bg-amber-600 text-white rounded hover:bg-amber-700">Resolve Manually</button>
+      </div>
+    </div>
+
+    <!-- GITHUB STATS -->
+    <div id="github" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">GitHub Stats</h1>
+      <p class="text-slate-600 mb-8">Repository ingestion metrics showing webhook health, push frequency, and average ingestion times per repository.</p>
+      <table class="w-full bg-white rounded-lg shadow overflow-hidden">
+        <thead class="bg-slate-50 border-b"><tr class="text-left"><th class="p-4 font-semibold text-slate-900">Repository</th><th class="p-4 font-semibold text-slate-900">Webhook Health</th><th class="p-4 font-semibold text-slate-900">Pushes (7d)</th><th class="p-4 font-semibold text-slate-900">Avg Ingest Time</th><th class="p-4 font-semibold text-slate-900">Graph Age</th></tr></thead>
+        <tbody>
+          <tr class="border-b hover:bg-slate-50">
+            <td class="p-4"><strong>payment-service</strong></td>
+            <td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-amber-100 text-amber-800 rounded">92%</span></td>
+            <td class="p-4">23</td>
+            <td class="p-4">3.2s</td>
+            <td class="p-4"><span class="text-xs">22h ago</span></td>
+          </tr>
+          <tr class="border-b hover:bg-slate-50">
+            <td class="p-4"><strong>auth-service</strong></td>
+            <td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">100%</span></td>
+            <td class="p-4">15</td>
+            <td class="p-4">2.8s</td>
+            <td class="p-4"><span class="text-xs">2h ago</span></td>
+          </tr>
+          <tr class="border-b hover:bg-slate-50">
+            <td class="p-4"><strong>web-frontend</strong></td>
+            <td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">100%</span></td>
+            <td class="p-4">31</td>
+            <td class="p-4">4.5s</td>
+            <td class="p-4"><span class="text-xs">1h ago</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="p-4"><strong>data-pipeline</strong></td>
+            <td class="p-4"><span class="inline-block px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded">99%</span></td>
+            <td class="p-4">8</td>
+            <td class="p-4">6.1s</td>
+            <td class="p-4"><span class="text-xs">4h ago</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INTENT STUDIO — 3-COLUMN INTERACTIVE IDE -->
+    <div id="intent" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Intent Studio</h1>
+      <p class="text-slate-600 mb-8">Define feature intent, explore design space with 4-pillar breakdown, and configure digital twin panel for adversarial review.</p>
+
+      <div class="grid grid-cols-3 gap-6">
+        <!-- LEFT: PRD EDITOR -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-lg shadow p-6">
+            <label class="block text-sm font-bold text-slate-900 mb-2">Feature Name</label>
+            <input type="text" placeholder="e.g., Smart Notifications" value="Smart Notification Queue" class="w-full border border-slate-300 rounded px-3 py-2 text-sm mb-4" />
+
+            <label class="block text-sm font-bold text-slate-900 mb-2">Problem Statement</label>
+            <textarea placeholder="What user problem are we solving?" class="w-full border border-slate-300 rounded px-3 py-2 text-sm h-20 mb-4 font-mono text-xs">Teams miss critical notifications buried in Slack. No prioritization, no routing to right person.</textarea>
+
+            <label class="block text-sm font-bold text-slate-900 mb-2">Success Criteria</label>
+            <textarea placeholder="Bullet points: measurable success..." class="w-full border border-slate-300 rounded px-3 py-2 text-sm h-16 mb-4 font-mono text-xs">• Reduce MTTR by 40%
+• 95% on-time notification delivery
+• Zero false positives</textarea>
+
+            <label class="block text-sm font-bold text-slate-900 mb-2">Key Assumptions</label>
+            <textarea placeholder="What must be true for this to work?" class="w-full border border-slate-300 rounded px-3 py-2 text-sm h-16 font-mono text-xs">• Teams use Slack as primary comms
+• Notifications can be auto-classified
+• <1s latency acceptable</textarea>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="text-xs font-bold text-blue-900 mb-2">💡 AI Suggestions</div>
+            <ul class="text-xs text-blue-800 space-y-1">
+              <li>• Consider time-zone aware batching</li>
+              <li>• Add user escalation path for unread</li>
+              <li>• Define SLA for critical notifications</li>
+            </ul>
+          </div>
+
+          <button class="w-full px-4 py-2 bg-blue-600 text-white rounded font-medium hover:bg-blue-700">💾 Save Draft</button>
+        </div>
+
+        <!-- CENTER: 4-PILLAR BREAKDOWN -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">📊 User Value</div>
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs"><span>User Demand</span><select class="text-xs border rounded px-1"><option>High</option></select></div>
+              <div class="flex justify-between text-xs"><span>Effort to Learn</span><select class="text-xs border rounded px-1"><option>Low</option></select></div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-green-500 h-2 rounded" style="width: 88%"></div></div>
+              <div class="text-xs text-slate-600 text-center">Score: 88%</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">⚙️ Technical</div>
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs"><span>Built on Existing</span><select class="text-xs border rounded px-1"><option>Yes</option></select></div>
+              <div class="flex justify-between text-xs"><span>Risk Level</span><select class="text-xs border rounded px-1"><option>Low</option></select></div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-green-500 h-2 rounded" style="width: 82%"></div></div>
+              <div class="text-xs text-slate-600 text-center">Score: 82%</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">💰 Business Impact</div>
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs"><span>Revenue Driver</span><select class="text-xs border rounded px-1"><option>Medium</option></select></div>
+              <div class="flex justify-between text-xs"><span>Market Fit</span><select class="text-xs border rounded px-1"><option>High</option></select></div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-amber-500 h-2 rounded" style="width: 75%"></div></div>
+              <div class="text-xs text-slate-600 text-center">Score: 75%</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">⚠️ Risk</div>
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs"><span>Integration Risk</span><select class="text-xs border rounded px-1"><option>Low</option></select></div>
+              <div class="flex justify-between text-xs"><span>Ops Burden</span><select class="text-xs border rounded px-1"><option>Low</option></select></div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-green-500 h-2 rounded" style="width: 85%"></div></div>
+              <div class="text-xs text-slate-600 text-center">Score: 85% (lower is better)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: PRODUCT PREVIEW -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-lg shadow p-6">
+            <div class="text-sm font-bold text-slate-900 mb-3">📱 Wireframe Preview</div>
+            <div class="bg-slate-100 rounded p-4 text-xs text-slate-600">
+              <div class="border border-slate-300 rounded p-2 mb-2 bg-white"><strong>Notification Queue</strong></div>
+              <div class="border border-slate-300 rounded p-2 mb-2 bg-white text-xs">
+                <div>🔴 [CRITICAL] Deploy failed (5m ago)</div>
+                <div>🟡 [WARN] High CPU detected (10m ago)</div>
+                <div>🟢 [INFO] Backup complete (1h ago)</div>
+              </div>
+              <button class="w-full px-2 py-1 text-xs bg-blue-600 text-white rounded">Configure Routing</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-6">
+            <div class="text-sm font-bold text-slate-900 mb-3">🔄 User Flow</div>
+            <div class="text-xs text-slate-600 space-y-2">
+              <div>Team gets notified → </div>
+              <div>AI prioritizes → </div>
+              <div>Routes to owner → </div>
+              <div>Owner acts / resolves</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-6">
+            <div class="text-sm font-bold text-slate-900 mb-3">📊 Key Metrics</div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div>MTTR: 15min → 9min</div>
+              <div>False positives: 12% → 0.5%</div>
+              <div>Adoption: 60%</div>
+            </div>
+          </div>
+
+          <button class="w-full px-4 py-2 bg-purple-600 text-white rounded font-medium hover:bg-purple-700" onclick="document.getElementById('panelModal').style.display='flex'">🎭 Configure DT Panel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRILL-ME — 2-COLUMN INTERACTIVE Q&A -->
+    <div id="grill" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Grill-Me</h1>
+      <p class="text-slate-600 mb-8">Adversarial Q&A session with digital twin personas. Answer hard questions, validate assumptions, build confidence.</p>
+
+      <div class="grid grid-cols-3 gap-6">
+        <!-- LEFT: Q&A CONVERSATION -->
+        <div class="col-span-2 space-y-4">
+          <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+            <div class="text-sm text-slate-600 mb-2">Feature: Smart Notifications | Panel: Lean (3 personas) | Case: Risk Assessment</div>
+            <div class="text-xs text-slate-500">Progress: Question 3 of 12</div>
+          </div>
+
+          <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg shadow p-6">
+            <div class="flex items-start gap-3 mb-4">
+              <div class="text-3xl">🧠</div>
+              <div>
+                <div class="text-xs font-bold text-slate-600">Sarah Chen — Staff Engineer</div>
+                <div class="text-xs text-slate-600">Thinks in implementation, challenges feasibility</div>
+              </div>
+            </div>
+            <div class="bg-white rounded p-4 mb-4 border-l-4 border-amber-500">
+              <div class="text-sm font-medium text-slate-900 mb-2 italic">"If notifications are time-zone aware, how do you handle team-wide escalations at 3am in Sydney but during business hours in SF? Isn't that a coordination nightmare?"</div>
+              <div class="text-xs text-slate-600 italic">Context: This challenges your assumption about batching</div>
+            </div>
+
+            <label class="block text-xs font-bold text-slate-900 mb-2">Your Answer</label>
+            <textarea placeholder="Type your response..." class="w-full border border-slate-300 rounded px-3 py-2 text-sm h-20 mb-4 font-mono text-xs">We use a "crew lead" pattern: one person in each timezone gets the alert immediately, they handle triage. For team-wide escalations, we use a priority queue that ignores timezone.</textarea>
+
+            <label class="block text-xs font-bold text-slate-900 mb-2">Confidence Level</label>
+            <div class="flex items-center gap-4">
+              <input type="range" min="0" max="100" value="72" class="confidence-slider flex-1" />
+              <span class="text-sm font-bold text-amber-600 w-12">72%</span>
+            </div>
+            <div class="text-xs text-slate-600 mt-1">Red: uncertain | Amber: reasonable | Green: confident</div>
+
+            <div class="grid grid-cols-3 gap-3 mt-4">
+              <button class="px-3 py-2 text-sm bg-blue-600 text-white rounded font-medium hover:bg-blue-700">Answer</button>
+              <button class="px-3 py-2 text-sm border border-slate-300 text-slate-700 rounded font-medium hover:bg-slate-50">Edit Assumption</button>
+              <button class="px-3 py-2 text-sm border border-slate-300 text-slate-700 rounded font-medium hover:bg-slate-50">Get Hint</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4 border-l-4 border-green-500">
+            <div class="text-xs font-bold text-green-900 mb-2">✓ Previous: Scalability concern (2 questions ago)</div>
+            <div class="text-xs text-slate-600 mb-2">Q: "How do you handle 10,000 notifications/second at peak?"</div>
+            <div class="text-xs text-green-700">Your answer convinced Sarah. Confidence increased: 58% → 72%</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: CONTEXT PANEL -->
+        <div class="space-y-4">
+          <!-- SESSION INFO -->
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">📋 Session Info</div>
+            <div class="space-y-2 text-xs">
+              <div><span class="text-slate-600">Feature:</span> <strong>Smart Notifications</strong></div>
+              <div><span class="text-slate-600">Panel:</span> <strong>Lean (3 personas)</strong></div>
+              <div><span class="text-slate-600">Case:</span> <strong>Risk Assessment</strong></div>
+              <div><span class="text-slate-600">Progress:</span> <strong>3/12</strong></div>
+              <div class="w-full bg-slate-200 rounded h-2 mt-2"><div class="bg-blue-500 h-2 rounded" style="width: 25%"></div></div>
+              <div class="text-xs text-slate-600 text-center mt-1">Overall Confidence: <strong class="text-amber-600">72%</strong></div>
+            </div>
+          </div>
+
+          <!-- ASSUMPTION TRACKER -->
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">🎯 Key Assumptions</div>
+            <div class="space-y-2">
+              <button class="w-full text-left px-2 py-1 rounded text-xs bg-green-50 text-green-800 font-medium">✓ Slack is primary comm</button>
+              <button class="w-full text-left px-2 py-1 rounded text-xs bg-amber-50 text-amber-800 font-medium">⚠️ AI can classify msgs</button>
+              <button class="w-full text-left px-2 py-1 rounded text-xs bg-red-50 text-red-800 font-medium">✕ <1s latency is viable</button>
+              <button class="w-full text-left px-2 py-1 rounded text-xs bg-slate-100 text-slate-800 font-medium">? Crew lead pattern works</button>
+              <button class="w-full text-left px-2 py-1 rounded text-xs bg-slate-100 text-slate-800 font-medium">? Zone-aware routing needed</button>
+            </div>
+          </div>
+
+          <!-- PERSONA PANEL -->
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-sm font-bold text-slate-900 mb-3">🎭 Lean Panel (3)</div>
+            <div class="space-y-2 text-xs">
+              <div class="border rounded p-2 bg-slate-50">
+                <div class="font-medium text-slate-900">🧠 Sarah Chen</div>
+                <div class="text-slate-600">Staff Engineer</div>
+                <div class="text-slate-600">Will ask: 4 more questions</div>
+              </div>
+              <div class="border rounded p-2 bg-slate-50">
+                <div class="font-medium text-slate-900">👔 Marcus Johnson</div>
+                <div class="text-slate-600">Product Manager</div>
+                <div class="text-slate-600">Will ask: 4 more questions</div>
+              </div>
+              <div class="border rounded p-2 bg-slate-50">
+                <div class="font-medium text-slate-900">🔐 Dr. Lisa Patel</div>
+                <div class="text-slate-600">Security Lead</div>
+                <div class="text-slate-600">Will ask: 4 more questions</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="w-full px-4 py-2 bg-green-600 text-white rounded font-medium hover:bg-green-700 text-sm">✓ Lock Assumptions</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD -->
+    <div id="build" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Build</h1>
+      <p class="text-slate-600 mb-8">Monitor build status, test coverage, posture advisories, and modernisation readiness.</p>
+      <div class="grid grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-500">
+          <div class="text-slate-600 text-sm font-medium">Build Status</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">In Progress</div>
+          <div class="text-xs text-slate-500 mt-1">2h 14m elapsed</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+          <div class="text-slate-600 text-sm font-medium">Tests Running</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">847</div>
+          <div class="text-xs text-slate-500 mt-1">Passed: 821</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-green-500">
+          <div class="text-slate-600 text-sm font-medium">Coverage</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">87%</div>
+          <div class="text-xs text-slate-500 mt-1">+2% this build</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-amber-500">
+          <div class="text-slate-600 text-sm font-medium">Posture</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">3 CVEs</div>
+          <div class="text-xs text-slate-500 mt-1">2 auto-fix PRs</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Inline Drift Advisories</h2>
+          <div class="space-y-3">
+            <div class="p-4 border-l-4 border-red-500 bg-red-50 rounded">
+              <div class="flex justify-between items-start mb-2">
+                <div class="font-medium text-red-900">Payment.ts drifts from AaC</div>
+                <span class="text-xs font-semibold px-2 py-1 bg-red-200 text-red-800 rounded">Critical</span>
+              </div>
+              <div class="text-sm text-red-700 mb-3">Lines 42-58: Missing idempotency check required by AaC spec</div>
+              <button class="text-sm font-medium text-red-900 hover:text-red-700 underline">Apply Suggested Fix →</button>
+            </div>
+            <div class="p-4 border-l-4 border-amber-500 bg-amber-50 rounded">
+              <div class="flex justify-between items-start mb-2">
+                <div class="font-medium text-amber-900">RetryStrategy enum incomplete</div>
+                <span class="text-xs font-semibold px-2 py-1 bg-amber-200 text-amber-800 rounded">Warning</span>
+              </div>
+              <div class="text-sm text-amber-700 mb-3">Lines 15-22: Missing EXPONENTIAL_WITH_JITTER case</div>
+              <button class="text-sm font-medium text-amber-900 hover:text-amber-700 underline">Apply Suggested Fix →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Test Coverage by Type</h2>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between mb-2">
+                <div class="text-sm font-medium text-slate-900">Unit Tests</div>
+                <div class="text-sm font-medium text-slate-600">156 / 180</div>
+              </div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-green-500 h-2 rounded" style="width: 87%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <div class="text-sm font-medium text-slate-900">Integration Tests</div>
+                <div class="text-sm font-medium text-slate-600">42 / 48</div>
+              </div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-green-500 h-2 rounded" style="width: 88%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <div class="text-sm font-medium text-slate-900">E2E Tests</div>
+                <div class="text-sm font-medium text-slate-600">28 / 32</div>
+              </div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-amber-500 h-2 rounded" style="width: 88%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <div class="text-sm font-medium text-slate-900">Contract Tests</div>
+                <div class="text-sm font-medium text-slate-600">15 / 15</div>
+              </div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-green-500 h-2 rounded" style="width: 100%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <div class="text-sm font-medium text-slate-900">Compliance Tests</div>
+                <div class="text-sm font-medium text-slate-600">8 / 9</div>
+              </div>
+              <div class="w-full bg-slate-200 rounded h-2"><div class="bg-amber-500 h-2 rounded" style="width: 89%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Modernisation Opportunities</h2>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="p-4 bg-slate-50 rounded-lg">
+            <div class="text-sm font-medium text-slate-900 mb-2">🔄 Async Retry Handler</div>
+            <div class="text-xs text-slate-600">Switch from sync polling to async streams. Effort: Medium</div>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg">
+            <div class="text-sm font-medium text-slate-900 mb-2">🗄️ Event Sourcing Audit</div>
+            <div class="text-xs text-slate-600">Add event log for all retry attempts. Effort: Large</div>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg">
+            <div class="text-sm font-medium text-slate-900 mb-2">📊 Observability Upgrade</div>
+            <div class="text-xs text-slate-600">Span tracing across retry chain. Effort: Small</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELEASE READINESS -->
+    <div id="release" class="page hidden">
+      <h1 class="text-4xl font-bold text-slate-900 mb-2">Release Readiness</h1>
+      <p class="text-slate-600 mb-8">7-gate deployment checklist. Verify all blockers resolved before production release.</p>
+
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm font-medium">Release Version</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">v2.4.0</div>
+          <div class="text-xs text-slate-500 mt-1">Release candidate</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm font-medium">Target Date</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">Jun 28</div>
+          <div class="text-xs text-slate-500 mt-1">4 days away</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="text-slate-600 text-sm font-medium">Changes Included</div>
+          <div class="text-2xl font-bold text-slate-900 mt-2">47</div>
+          <div class="text-xs text-slate-500 mt-1">Files modified</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow p-8 mb-8">
+        <h2 class="text-lg font-bold text-slate-900 mb-6">Deployment Gates</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-100"><span class="text-green-700 font-bold">✓</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">1. Code Review Complete</div>
+              <div class="text-sm text-slate-600">All 47 commits reviewed by 2+ reviewers</div>
+              <div class="text-xs text-slate-500 mt-1">Last verified: 2 hours ago</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Passing</span>
+          </div>
+
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-100"><span class="text-green-700 font-bold">✓</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">2. All Tests Passing</div>
+              <div class="text-sm text-slate-600">847/847 tests passed • 87% coverage</div>
+              <div class="text-xs text-slate-500 mt-1">Last verified: 30 minutes ago</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Passing</span>
+          </div>
+
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-red-100"><span class="text-red-700 font-bold">✕</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">3. Security Scan Clear</div>
+              <div class="text-sm text-red-700 font-medium">3 CVEs detected (2 auto-fix PRs pending review)</div>
+              <div class="text-xs text-slate-500 mt-1">Last verified: 20 minutes ago</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Blocking</span>
+          </div>
+
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-100"><span class="text-green-700 font-bold">✓</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">4. Performance Baseline Met</div>
+              <div class="text-sm text-slate-600">P95 latency: 145ms (baseline: 200ms)</div>
+              <div class="text-xs text-slate-500 mt-1">Last verified: 1 hour ago</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Passing</span>
+          </div>
+
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-100"><span class="text-amber-700 font-bold">!</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">5. Backwards Compatibility Verified</div>
+              <div class="text-sm text-amber-700">1 deprecated API still in use by 1 tenant</div>
+              <div class="text-xs text-slate-500 mt-1">Last verified: 45 minutes ago</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Caution</span>
+          </div>
+
+          <div class="flex items-start gap-4 pb-4 border-b">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-100"><span class="text-green-700 font-bold">✓</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">6. Documentation Updated</div>
+              <div class="text-sm text-slate-600">API docs, migration guide, and release notes completed</div>
+              <div class="text-xs text-slate-500 mt-1">Last verified: 3 hours ago</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Passing</span>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-200"><span class="text-slate-600 font-bold">?</span></span></div>
+            <div class="flex-1">
+              <div class="font-medium text-slate-900">7. Product Owner Sign-Off</div>
+              <div class="text-sm text-slate-600">Awaiting PO approval on feature completeness</div>
+              <div class="text-xs text-slate-500 mt-1">Pending...</div>
+            </div>
+            <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-slate-200 text-slate-700">Pending</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Active Blockers</h2>
+          <div class="space-y-3">
+            <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded">
+              <div class="font-medium text-red-900">CVE-2024-1234: Log4Shell in logging library</div>
+              <div class="text-sm text-red-700 mt-2">Fix: <a href="#" class="underline font-medium">Review security-fix/log4j PR</a></div>
+            </div>
+            <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded">
+              <div class="font-medium text-red-900">CVE-2024-5678: SQL injection in old query builder</div>
+              <div class="text-sm text-red-700 mt-2">Fix: <a href="#" class="underline font-medium">Review security-fix/sql-injection PR</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Product Owner Sign-Off</h2>
+          <div class="space-y-4">
+            <div class="p-4 bg-slate-50 rounded-lg">
+              <div class="text-sm font-medium text-slate-900 mb-2">Assigned To</div>
+              <div class="text-sm text-slate-600">Sarah Chen, VP Product</div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Sign-Off Status</label>
+              <div class="text-sm font-medium text-amber-700 px-3 py-2 bg-amber-50 rounded-lg text-center">Awaiting Review</div>
+            </div>
+            <button class="w-full px-4 py-2 border border-slate-300 text-slate-700 font-medium rounded-lg hover:bg-slate-50" disabled>Deploy to Production (Blocked)</button>
+            <p class="text-xs text-slate-600 text-center">Deployment enabled when all gates pass and PO approves</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DT PANEL MODAL -->
+<div id="panelModal" class="modal hidden">
+  <div class="modal-content">
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Configure Digital Twin Panel</h2>
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium text-slate-900 mb-2">Panel Preset</label>
+      <div class="space-y-2">
+        <label class="flex items-center"><input type="radio" name="preset" checked /> <span class="ml-2 text-sm">Lean (2-3 personas)</span></label>
+        <label class="flex items-center"><input type="radio" name="preset" /> <span class="ml-2 text-sm">Full (12+ personas)</span></label>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium text-slate-900 mb-2">Personas</label>
+      <div class="space-y-2 bg-slate-50 p-3 rounded">
+        <label class="flex items-center"><input type="checkbox" checked /> <span class="ml-2 text-sm">Staff Engineer</span></label>
+        <label class="flex items-center"><input type="checkbox" checked /> <span class="ml-2 text-sm">Product Owner</span></label>
+        <label class="flex items-center"><input type="checkbox" checked /> <span class="ml-2 text-sm">Security Lead</span></label>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium text-slate-900 mb-2">Case Type</label>
+      <select class="w-full border border-slate-300 rounded px-3 py-2 text-sm">
+        <option>Risk Assessment</option>
+        <option>Design Review</option>
+        <option>Edge Cases</option>
+        <option>Full Audit</option>
+      </select>
+    </div>
+
+    <div class="flex gap-3">
+      <button class="flex-1 px-4 py-2 bg-purple-600 text-white rounded font-medium hover:bg-purple-700">Start Grill Session</button>
+      <button class="flex-1 px-4 py-2 border border-slate-300 text-slate-700 rounded font-medium hover:bg-slate-50" onclick="document.getElementById('panelModal').style.display='none'">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(el => {
+      el.classList.add('hidden');
+    });
+    const page = document.getElementById(pageId || 'home');
+    if (page) {
+      page.classList.remove('hidden');
+    }
+  }
+
+  window.addEventListener('hashchange', () => {
+    const pageId = window.location.hash.slice(1) || 'home';
+    showPage(pageId);
+  });
+
+  showPage(window.location.hash.slice(1) || 'home');
+</script>
+
+</body>
+</html>

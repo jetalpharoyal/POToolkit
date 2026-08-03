@@ -1,0 +1,51 @@
+# Fly.io configuration for the Crucible Elicitation Engine.
+#
+# One-time setup (run from repo root):
+#   fly launch --no-deploy --name crucible-engine --config apps/engine/fly.toml
+#   fly secrets set --config apps/engine/fly.toml \
+#       WORKOS_API_KEY=... \
+#       WORKOS_COOKIE_PASSWORD=... \
+#       ANTHROPIC_API_KEY=... \
+#       DATABASE_URL=... \
+#       ALLOWED_ORIGINS=https://your-vercel-app.vercel.app
+#
+# Deploy (handled by GitHub Actions, but you can run manually):
+#   fly deploy --config apps/engine/fly.toml --remote-only
+
+app            = 'crucible-engine'   # change to your actual Fly app name
+primary_region = 'iad'               # US East; change to suit your users
+
+[build]
+  dockerfile = 'Dockerfile.engine'   # relative to the build context (repo root)
+
+[env]
+  NODE_ENV = 'production'
+  PORT     = '8080'
+  # Set ALLOWED_ORIGINS as a Fly secret, not here:
+  # fly secrets set ALLOWED_ORIGINS=https://your-app.vercel.app
+
+[http_service]
+  internal_port       = 8080
+  force_https         = true
+  auto_stop_machines  = 'suspend'   # suspend idle extras; faster resume than 'stop'
+  auto_start_machines = true
+  min_machines_running = 1          # always keep one warm — WebSocket connections need it
+
+  [http_service.concurrency]
+    type       = 'connections'
+    hard_limit = 75
+    soft_limit = 50
+
+[checks]
+  [checks.health]
+    port         = 8080
+    type         = 'http'
+    method       = 'GET'
+    path         = '/health'
+    interval     = '15s'
+    timeout      = '5s'
+    grace_period = '10s'
+
+[[vm]]
+  size   = 'shared-cpu-1x'
+  memory = '256mb'

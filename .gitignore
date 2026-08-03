@@ -1,0 +1,26 @@
+
+.claude/ai-sdlc/codebase/
+.claude/ai-sdlc/history/
+.claude/ai-sdlc/workflows/
+.DS_Store
+.env.local
+.next/
+*.docx~*
+**/.DS_Store
+# AI-SDLC workspace (branch-scoped, not for version control)
+# macOS
+~$*
+apps/engine/.env.local
+apps/web/.env.local
+dist/
+node_modules/
+apps/web/public/prototype/
+
+# Build & test artifacts
+.turbo/
+**/.turbo/
+apps/web/playwright-report/
+apps/web/test-results/
+
+# Graphify knowledge-graph artifacts
+graphify-out/

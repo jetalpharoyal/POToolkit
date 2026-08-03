@@ -1,0 +1,37 @@
+{
+  "name": "crucible",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev --parallel",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "infra:up": "docker compose up -d && echo 'Waiting for Postgres...' && sleep 3",
+    "infra:down": "docker compose down",
+    "infra:reset": "docker compose down -v && docker compose up -d && sleep 3",
+    "db:migrate": "dotenv -e .env.local -- tsx packages/db/src/migrate.ts",
+    "db:generate": "cd packages/db && pnpm drizzle-kit generate",
+    "onboard:local": "dotenv -e .env.local -- tsx scripts/onboard-tenant.ts --name 'Local Dev' --domain localhost --plan enterprise --playbook insurance",
+    "dev:local": "dotenv -e .env.local -- turbo dev --parallel"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "dotenv-cli": "^7.4.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "fast-uri": "^3.1.2",
+      "cookie": "^0.7.2",
+      "postcss": "^8.5.10",
+      "esbuild": "^0.25.0",
+      "qs": "^6.15.2"
+    }
+  }
+}

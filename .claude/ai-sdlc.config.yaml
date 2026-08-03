@@ -1,0 +1,13 @@
+# AI-SDLC Project Configuration
+# Generated: 2026-06-21T00:00:00Z
+version: "2.0.0"
+project:
+  name: "Keel"
+language: "TBD — defer to tech-arch phase"
+framework: "TBD — defer to tech-arch phase"
+testFramework: "TBD — defer to tech-arch phase"
+packageManager: "TBD — defer to tech-arch phase"
+models:
+  orchestrator: claude-sonnet-4-6        # design, planning, architecture decisions
+  mechanical: claude-haiku-4-5-20251001  # code-simplifier, file scanning, lint
+  reviewer: claude-sonnet-4-6            # phase verifier, clarifier, security/test review

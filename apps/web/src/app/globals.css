@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+:root {
+  --sidebar-bg: #1e1b2e;
+  --accent: #f59e0b;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; background: #f8fafc; }
+.sidebar { background: var(--sidebar-bg); }

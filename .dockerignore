@@ -1,0 +1,44 @@
+# Dependencies — reinstalled inside the build
+node_modules
+**/node_modules
+
+# Build outputs — produced inside the build
+dist
+**/.next
+apps/web/.next
+
+# Turborepo cache
+.turbo
+**/.turbo
+
+# Test artefacts
+apps/web/playwright-report
+apps/web/test-results
+coverage
+
+# Dev configs and secrets
+.env.local
+**/.env.local
+.env
+
+# Vercel
+.vercel
+
+# Editor / OS
+.DS_Store
+**/.DS_Store
+*.log
+
+# Git — not needed in image
+.git
+.gitignore
+
+# SDLC workspace (docs only, not needed at runtime)
+.claude
+
+# Prototype (static HTML, not needed by engine)
+prototype
+
+# Observability stack config (not needed inside engine container)
+observability
+docker-compose*.yml

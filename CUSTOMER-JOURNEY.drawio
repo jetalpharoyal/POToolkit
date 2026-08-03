@@ -1,0 +1,603 @@
+<mxfile host="app.diagrams.net" modified="2026-06-22T00:00:00.000Z" agent="Claude" version="1.0" type="device">
+  <diagram id="customer-journey" name="Keel Customer Journey">
+    <mxGraphModel dx="1200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="3000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- HEADER -->
+        <mxCell id="header" value="AI-PDLC PLATFORM - DETAILED CUSTOMER JOURNEY" style="text;html=1;fontSize=22;fontStyle=1;align=center;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="2100" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="subtitle" value="Complete workflow with inputs, outputs, dependencies, checks and verification for each step" style="text;html=1;fontSize=11;align=center;verticalAlign=top;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="60" width="2100" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- CONTROL PLANE HEADER -->
+        <mxCell id="control-plane-bg" value="CONTROL PLANE: advisory by default | blocking rarely | bypass ledger | escalation ladder" style="rounded=1;fillColor=#1F3A5F;strokeColor=#000;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="95" width="2100" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- NEW APP TRACK SECTION -->
+        <mxCell id="new-track-header" value="TRACK 1: NEW APP (5 Steps)" style="text;html=1;fontSize=13;fontStyle=1;align=left;fillColor=#E3EEF0;strokeColor=#6FA3AD;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="140" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: Login -->
+        <mxCell id="step-1-box" value="STEP 1: LOGIN" style="rounded=1;fillColor=#EAF1F6;strokeColor=#9DB3C6;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="50" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-1-inputs" value="INPUTS:
+User credentials
+Tenant ID" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-1-proc" value="PROCESS:
+Authenticate user
+Resolve tenant config
+Load policies, personas
+Init model routing" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="300" width="160" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="step-1-out" value="OUTPUTS:
+Workspace provisioned
+Tenant context ready
+User session active" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="375" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="step-1-check" value="CHECKS:
+Auth success
+Tenant loaded
+Policies enforced" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="445" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: Ideate and Venture -->
+        <mxCell id="step-2-box" value="STEP 2: IDEATE" style="rounded=1;fillColor=#E3EEF0;strokeColor=#6FA3AD;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="230" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-2-inputs" value="INPUTS:
+Customer problem
+Market research
+P and L params" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-2-proc" value="PROCESS:
+Digital-twin debate
+(BCG X / YC)
+Online research
+P and L modeling
+Fair deep grill-me" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="300" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="step-2-out" value="OUTPUTS:
+Business case doc
+ProductIntent
+Multi-persona review" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="380" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="step-2-check" value="CHECKS:
+Turn cap enforced
+All personas OK
+Research cited" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="450" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3: Strategy to Spec (marked with star) -->
+        <mxCell id="step-3-box" value="STEP 3: STRATEGY-SPEC *" style="rounded=1;fillColor=#FBEFD8;strokeColor=#C77F1A;strokeWidth=3;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="410" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-3-inputs" value="INPUTS:
+ProductIntent
+Market reqs
+Constraints" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-3-proc" value="PROCESS:
+Bridge grill
+Define REQ/BR-IDs
+Acceptance criteria
+NFR specification
+SRS validation" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="300" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="step-3-out" value="OUTPUTS:
+Locked spec
+REQ/BR-ID map
+SRS doc signed
+Traceability matrix" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="385" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="step-3-check" value="CHECKS:
+REQ traces UP
+SRS quality OK
+No orphaned REQs
+All accepted" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="465" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4: Architecture as Code -->
+        <mxCell id="step-4-box" value="STEP 4: ARCHITECTURE" style="rounded=1;fillColor=#EAF1F6;strokeColor=#9DB3C6;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="590" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-4-inputs" value="INPUTS:
+Locked spec
+Process models
+Tech standards" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-4-proc" value="PROCESS:
+Generate target arch
+Adversarial analysis
+Current to target
+Deterministic drift
+graph-diff check" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="300" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="step-4-out" value="OUTPUTS:
+C4 diagram
+ADRs (decisions)
+Risk assessment
+AaC versioned" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="385" width="160" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="step-4-check" value="CHECKS:
+Drift advisory only
+Service boundaries
+Cost OK
+Evolvability OK" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="460" width="160" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5: Scaffolding (marked with star) -->
+        <mxCell id="step-5-box" value="STEP 5: SCAFFOLDING *" style="rounded=1;fillColor=#FBEFD8;strokeColor=#C77F1A;strokeWidth=3;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="770" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-5-inputs" value="INPUTS:
+Approved AaC
+Golden-path blueprint
+Cloud config" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-5-proc" value="PROCESS:
+Instantiate blueprint
+Parametrized from AaC
+Env setup
+(dev/staging/prod)
+Human approval gate" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="300" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="step-5-out" value="OUTPUTS:
+Repo initialized
+CI/CD ready
+Environments live
+IAM configured
+Git as SoR" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="390" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="step-5-check" value="CHECKS:
+Human approval OK
+Rollback tested
+Environments live
+CI ready
+IAM enforced" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="470" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- EXISTING APP TRACK SECTION -->
+        <mxCell id="existing-track-header" value="TRACK 2: EXISTING APP (5 Steps)" style="text;html=1;fontSize=13;fontStyle=1;align=left;fillColor=#E3EEF0;strokeColor=#6FA3AD;strokeWidth=2;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="970" y="140" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step E1: Login -->
+        <mxCell id="step-e1-box" value="STEP E1: LOGIN" style="rounded=1;fillColor=#EAF1F6;strokeColor=#9DB3C6;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="970" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e1-inputs" value="INPUTS:
+User credentials
+Tenant ID" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="235" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e1-proc" value="PROCESS:
+Authenticate
+Provision workspace" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="295" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e1-out" value="OUTPUTS:
+Workspace ready" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="355" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e1-check" value="CHECKS:
+Auth success" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="405" width="160" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Step E2: Ingest -->
+        <mxCell id="step-e2-box" value="STEP E2: INGEST" style="rounded=1;fillColor=#EAF1F6;strokeColor=#9DB3C6;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e2-inputs" value="INPUTS:
+Code repos
+PPT/Word/PDF/images" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e2-proc" value="PROCESS:
+Upload repos
+Ingest documents
+Store in Fabric" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor:#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e2-out" value="OUTPUTS:
+Code accessible
+Docs indexed" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor:#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="370" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e2-check" value="CHECKS:
+Ingest OK
+No malware" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="425" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Step E3: Reverse Engineer -->
+        <mxCell id="step-e3-box" value="STEP E3: RE L1 + L2" style="rounded=1;fillColor=#E3EEF0;strokeColor=#6FA3AD;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e3-inputs" value="INPUTS:
+Code + documents
+Target languages" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor:#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="235" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e3-proc" value="PROCESS:
+L1 deterministic:
+AST/LSP code graph
+L2 evidential:
+Tests, git history
+Constants, rules
+Back-translation verify" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="300" width="160" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e3-out" value="OUTPUTS:
+Interactive map
+1800 nodes typical
+Process flows
+Business rules
+Confidence scored" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="395" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e3-check" value="CHECKS:
+L1 deterministic
+L2 confidence OK
+Evidence trails" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="475" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step E4: Async Map Review (marked with star) -->
+        <mxCell id="step-e4-box" value="STEP E4: ASYNC REVIEW *" style="rounded=1;fillColor=#FBEFD8;strokeColor=#C77F1A;strokeWidth=3;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e4-inputs" value="INPUTS:
+Interactive map
+High priority" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor:#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="235" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e4-proc" value="PROCESS:
+Engineer browses
+Confirm/reject/edit
+Prioritized by risk
+Progressive review" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="295" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e4-out" value="OUTPUTS:
+Certified understanding
+Gaps flagged
+Advisory status" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor:#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="375" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e4-check" value="CHECKS:
+Confirmed or rejected
+Evidence inline
+IDE links work" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="445" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step E5: New Feature Flow -->
+        <mxCell id="step-e5-box" value="STEP E5: NEW-FEATURE" style="rounded=1;fillColor=#EAF1F6;strokeColor=#9DB3C6;strokeWidth=2;fontSize=11;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="180" width="160" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e5-inputs" value="INPUTS:
+Certified RE context
+Feature ideas" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="235" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e5-proc" value="PROCESS:
+Same as new-app
+Strategy through
+Scaffold
+Grounded in RE graph
+Phase 2: PIA check" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="295" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e5-out" value="OUTPUTS:
+Validated spec
+Process impact
+Ready for Build" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="380" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="step-e5-check" value="CHECKS:
+RE context OK
+Traces to biz
+Impact logged
+Ready merge" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="450" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CONVERGENCE POINT -->
+        <mxCell id="convergence" value="TRACKS CONVERGE - BOTH FLOW INTO SHARED BUILD PHASE" style="text;html=1;fontSize=12;fontStyle=1;align=center;fillColor=#FFE4B5;strokeColor=#FF8C00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="580" width="1800" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- SHARED TAIL SECTION -->
+        <mxCell id="shared-header" value="SHARED TAIL: BUILD PHASE + TEST PHASE + CONTINUOUS PARALLEL + DEPLOY PHASE + MEASURE" style="text;html=1;fontSize=12;fontStyle=1;align=center;fillColor=#1F3A5F;strokeColor=#000;strokeWidth=2;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="50" y="625" width="1800" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- BUILD PHASE -->
+        <mxCell id="build-box" value="BUILD PHASE" style="rounded=1;fillColor=#E8F4F8;strokeColor=#5B9CF6;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="680" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="build-inputs" value="INPUTS:
+Scaffolding done
+Spec/RE context
+Standards" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="740" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="build-proc" value="PROCESS:
+Code generation
+Drift check (AaC)
+Anti-duplication
+Context check
+Lint/format/type on
+every save
+Secrets scan blocks
+Commit to Git" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="805" width="130" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="build-out" value="OUTPUTS:
+Code in Git
+Branch posture
+Drift report" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="905" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="build-check" value="CHECKS:
+No secrets
+Lint pass
+Type pass
+REQ-ID linked" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="965" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- TEST PHASE -->
+        <mxCell id="test-box" value="TEST PHASE" style="rounded=1;fillColor=#E8F4F8;strokeColor=#5B9CF6;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="680" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="test-inputs" value="INPUTS:
+Code or start
+with tests
+Requirements" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor:#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="740" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="test-proc" value="PROCESS:
+11-layer pyramid:
+Unit, Integration,
+Contract, API, E2E,
+UI, Performance,
+Scalability,
+Resilience,
+Observability,
+Security
+Auto-gen + trace" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor:#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="805" width="130" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="test-out" value="OUTPUTS:
+Tests in Git
+Coverage report
+TC-ID traceability" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="910" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="test-check" value="CHECKS:
+Every REQ tested
+No duplicates
+REQ-TC-Code linked
+Tests pass" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="970" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- PARALLEL: Verification -->
+        <mxCell id="verify-box" value="VERIFICATION" style="rounded=1;fillColor=#F0E6FF;strokeColor=#A78BFA;strokeWidth=2;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="680" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="verify-inputs" value="INPUTS:
+Code/PR
+Architecture" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="740" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="verify-proc" value="PROCESS:
+Party-mode review
+(architect, ops,
+security, customer)
+Specialist deep-dive
+Back-translation verify
+Publish advisory" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor:#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="795" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="verify-out" value="OUTPUTS:
+Verification report
+Advisory findings
+Escalations" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="880" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="verify-check" value="CHECKS:
+Independent
+No write access
+Bounded turns" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="940" width="130" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PARALLEL: Security -->
+        <mxCell id="security-box" value="SECURITY" style="rounded=1;fillColor=#FFE6E6;strokeColor=#E74C3C;strokeWidth=2;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="680" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="security-inputs" value="INPUTS:
+Code commits
+Dependencies" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="740" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="security-proc" value="PROCESS:
+Daily CVE/SCA
+Impact analysis
+Auto-fix + test
+Create fix PR
+SLA tracking
+Crit 72h, High 7d" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="795" width="130" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="security-out" value="OUTPUTS:
+CVE scan results
+Fix PRs
+Remediation status" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="880" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="security-check" value="CHECKS:
+No critical CVEs
+Fix passes tests
+SAST on fix
+Human review" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="940" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- PARALLEL: Drift -->
+        <mxCell id="drift-box" value="DRIFT" style="rounded=1;fillColor=#E6F7FF;strokeColor=#2E8B9E;strokeWidth=2;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="680" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="drift-inputs" value="INPUTS:
+Code commits
+AaC target" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="740" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="drift-proc" value="PROCESS:
+Deterministic
+graph-diff check
+Against AaC
+Anti-duplication
+Traceability check" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor:#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="795" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="drift-out" value="OUTPUTS:
+Drift report
+Advisory findings" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="875" width="130" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="drift-check" value="CHECKS:
+Deterministic
+Service boundaries
+Module structure" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="930" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- DEPLOY PHASE -->
+        <mxCell id="deploy-box" value="DEPLOY PHASE" style="rounded=1;fillColor=#E8F4F8;strokeColor=#5B9CF6;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="680" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-inputs" value="INPUTS:
+Tests passing
+Advisory review
+Deploy plan" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor:#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="740" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-proc" value="PROCESS:
+Pre-deploy:
+Security gate
+Compliance gate
+SLO check
+Staging deploy
+Production:
+Go no-go
+Deploy
+Health checks
+Signals live" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFFACD;strokeColor=#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="805" width="130" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-out" value="OUTPUTS:
+Code live
+Signals nominal
+Deployment log" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="910" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-check" value="CHECKS:
+Gates pass
+Advisory OK
+Rollback OK
+Health OK
+SLOs OK" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="970" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- MEASURE & FEEDBACK -->
+        <mxCell id="measure-box" value="MEASURE and FEEDBACK" style="rounded=1;fillColor=#FBEFD8;strokeColor=#E8B84B;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="680" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="measure-inputs" value="INPUTS:
+Code live
+Observability
+Business metrics" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor:#FAFAFA;strokeColor:#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="750" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="measure-proc" value="PROCESS:
+Collect metrics
+Cycle time, SLA,
+DORA, KPIs
+Team review
+Create backlog
+items (no parallel
+SoR)
+Next feature idea" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor:#FFFACD;strokeColor:#DAA520;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="815" width="130" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="measure-out" value="OUTPUTS:
+Metrics dashboard
+Backlog items
+Feedback loop" style="text;html=1;fontSize=8;align=left;verticalAlign=top;fillColor=#E8F8E8;strokeColor=#90EE90;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="910" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="measure-check" value="CHECKS:
+Metrics collected
+KPI documented
+Feedback to Jira
+Traceability OK" style="text;html=1;fontSize=7;align=left;verticalAlign=top;fillColor=#FFE4E1;strokeColor=#FF6347;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="970" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- FEEDBACK LOOP -->
+        <mxCell id="feedback-loop" value="FEEDBACK LOOP CLOSES TO JIRA/ADO/LINEAR (One System of Record - No Parallel Backlog)" style="rounded=1;fillColor=#E6F2F4;strokeColor=#2E8B9E;strokeWidth=2;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1090" width="1030" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- KNOWLEDGE AND CONTEXT FABRIC FOOTER -->
+        <mxCell id="fabric" value="KNOWLEDGE and CONTEXT FABRIC: L1 deterministic (AST/LSP/Tree-sitter code graph) plus L2 evidential overlay (back-translation verified) | 4-tier governed context | Architecture-as-Code SoT | data stays in tenant boundary" style="rounded=1;fillColor=#102A43;strokeColor=#000;strokeWidth=2;fontColor=#FFFFFF;fontSize=9;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1150" width="1030" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- LEGEND -->
+        <mxCell id="legend" value="LEGEND: * = Step added/reshaped by journey teardown v0.3-v0.4 | Parallel processes run continuously, never block | All checks are deterministic (no hallucination) | Blocking list is intentionally short (secrets, CVEs, traceability) | Advisory escalates on SLA per control plane" style="text;html=1;fontSize=9;align=left;verticalAlign=top;fillColor=#EEEEEE;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1215" width="1030" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- END -->
+        <mxCell id="end" value="AI-PDLC Platform (Keel) | Customer Journey Diagram | v0.4 (2026-06-22) | Full end-to-end traceability: Idea→ProductIntent→REQ→SRS→Test→Code→Deployment→KPI→VoC" style="text;html=1;fontSize=9;align=center;verticalAlign=top;fillColor=#F5F5F5;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1300" width="1030" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

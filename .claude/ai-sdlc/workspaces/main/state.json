@@ -1,0 +1,2890 @@
+{
+  "version": "2.0.0",
+  "branch": "main",
+  "projectId": "keel-ai-pdlc-platform",
+  "projectName": "Keel",
+  "intentType": "new-project",
+  "complexity": "CRITICAL",
+  "implementationStatus": "in-progress",
+  "currentPhase": "build",
+  "createdAt": "2026-06-21T00:00:00Z",
+  "updatedAt": "2026-06-25T09:00:00Z",
+  "projectAssumptions": {
+    "multiTenant": "yes",
+    "accessibility": "best-effort",
+    "compliance": [
+      "SOC 2",
+      "ISO 27001"
+    ],
+    "userBase": "internal-employees",
+    "i18n": "english-only",
+    "teamSize": "small-team-no-oncall",
+    "database": "neo4j-per-tenant-db + pgvector-rds"
+  },
+  "resolvedDecisions": {
+    "Q2_pilotApp": {
+      "decision": "Keel dogfoods itself",
+      "languages": [
+        "TypeScript",
+        "Python"
+      ],
+      "lspServers": [
+        "typescript-language-server",
+        "pyright"
+      ],
+      "coldStartNote": "Trivial \u2014 codebase starts at zero, RE graph grows commit-by-commit",
+      "resolvedAt": "2026-06-21"
+    },
+    "Q4_reEngine": {
+      "decision": "Wrap existing LSP servers behind a thin language-agnostic adapter",
+      "phase1Servers": [
+        "typescript-language-server",
+        "pyright"
+      ],
+      "phase2Servers": [
+        "gopls"
+      ],
+      "pipelineTopology": "git-webhook \u2192 changed-file-diff \u2192 LSP-re-analyse \u2192 Tree-sitter-re-parse \u2192 graph-delta \u2192 Neo4j-write",
+      "resolvedAt": "2026-06-21"
+    },
+    "Q8_ticketConnector": {
+      "decision": "Jira first; Keel-wins on REQ fields",
+      "phase1Connector": "jira",
+      "phase2Connectors": [
+        "ado",
+        "linear"
+      ],
+      "ownershipSplit": {
+        "keel-wins": [
+          "REQ-ID",
+          "trace links",
+          "acceptance criteria"
+        ],
+        "jira-wins": [
+          "assignee",
+          "sprint",
+          "priority"
+        ],
+        "human-required": [
+          "title",
+          "description"
+        ]
+      },
+      "externalIdField": "Jira issue key mirrored as WorkItem.externalId",
+      "resolvedAt": "2026-06-21"
+    },
+    "Q11_productIntent": {
+      "decision": "Structured fields \u2014 locked in FR-PD-06 (v0.2)",
+      "fields": [
+        "moat",
+        "wedge",
+        "whyNow",
+        "targetSegment",
+        "strategicEdge[]"
+      ],
+      "resolvedAt": "2026-06-21"
+    }
+  },
+  "dataModelBlockersCleared": true,
+  "phaseSetModifiers": [
+    "multi-tenant: separate Neo4j database per tenant in shared cluster",
+    "compliance SOC2+ISO27001: auto-include threat-model in design phase",
+    "pilot app: Keel itself (TypeScript + Python, Tier 1 LSP servers)"
+  ],
+  "complexityEffects": [
+    "Specialist subagent roles (code-architect, security-reviewer, test-validator) prescribed",
+    "Max 200 lines AI-generated code per PR",
+    "voc, personas, journey: auto-included (pre-completed by PRD)"
+  ],
+  "gateOverrides": [
+    {
+      "phase": "research",
+      "reason": "Pre-completed \u2014 covered by AI-PDLC-Platform-PRD.md \u00a72 problem statement and \u00a713 comparison",
+      "date": "2026-06-21"
+    },
+    {
+      "phase": "voc",
+      "reason": "Pre-completed \u2014 covered by PRD \u00a74 personas/JTBD and \u00a78.4 customer insight",
+      "date": "2026-06-21"
+    },
+    {
+      "phase": "synthesize",
+      "reason": "Pre-completed \u2014 PRD itself is the synthesized output",
+      "date": "2026-06-21"
+    },
+    {
+      "phase": "idea",
+      "reason": "Pre-completed \u2014 covered by PRD \u00a71 executive summary and \u00a73 vision/goals",
+      "date": "2026-06-21"
+    },
+    {
+      "phase": "personas",
+      "reason": "Pre-completed \u2014 covered by PRD \u00a74 personas and JTBD table",
+      "date": "2026-06-21"
+    },
+    {
+      "phase": "journey",
+      "reason": "Pre-completed \u2014 covered by PRD \u00a711 end-to-end journeys and journey-map.svg",
+      "date": "2026-06-21"
+    },
+    {
+      "phase": "business-process",
+      "reason": "Pre-completed \u2014 covered by PRD \u00a711 journeys and \u00a78 intent plane flows",
+      "date": "2026-06-21"
+    }
+  ],
+  "autoChainLog": [],
+  "phases": {
+    "feasibility": "skipped",
+    "research": "complete",
+    "voc": "complete",
+    "synthesize": "complete",
+    "idea": "complete",
+    "personas": "complete",
+    "journey": "complete",
+    "business-process": "complete",
+    "prototype": "skipped",
+    "data-model": "complete",
+    "design": "complete",
+    "fe-setup": "pending",
+    "plan": "complete",
+    "build": "active",
+    "test-cases": "pending",
+    "test-gen": "pending",
+    "observability": "pending",
+    "sre": "pending",
+    "verify": "pending",
+    "uat": "skipped",
+    "prr": "pending",
+    "deploy": "pending",
+    "maintain": "pending",
+    "retro": "pending"
+  },
+  "checkpoint": "2026-06-25 \u2014 MVP plan complete. 173 tasks from 10-domain parallel PRD decomposition: 113 user stories, 170 acceptance criteria, 47 open questions, 49 risks. Tasks in artifacts/plan/tasks.md. Requirements in artifacts/plan/requirements.md. 2026-06-25 \u2014 plan phase complete. 47 tasks across 5 phases. Phase 1 Foundation (TASK-001..006): CI, pre-commit, shared-types, neo4j-client, pg-client, DB migrations. Phase 2 RE Pipeline (TASK-007..018): webhook, polling, LSP adapters (TS+Python), Tree-sitter, normaliser, graph delta writer, ingestion orchestrator (014a/b/c), L2 thin slice (tests-as-specs + back-translation), repo enrolment, secret scan. Phase 3 Context+Graph (TASK-019..028): context CRUD, retrieval+taint, semantic search, graph query+callgraph, AaC drift, freshness, OPA, model router, API gateway, Jira connector. Phase 4 Delivery (TASK-029..037): web scaffold, posture dashboard, code map, L2 certification UI, onboarding wizard, VS Code scaffold+drift+quick-query, MCP server. Phase 5 Quality (TASK-038..047): logging/OTel, metrics, unit tests, RE integration tests, taint integration tests, E2E Playwright, security hardening, rollback migrations, Terraform, OpenAPI. PREVIOUS: 2026-06-25 \u2014 data-model reviewed and updated to v1.1.0 (artifacts/data-model.md). 9 new entities added (DTAssumptionsFile, ModernisationClaim, HumanRoleAssignment, TenantOnboardingStatus, DataDeletionCertificate, FeatureCostEstimate, IngestionSecretScanEvent, Release+ReleaseChecklist, GroundZeroChecklistStatus). 7 field additions to existing entities (Tenant.offboardingStatus, Application.lastSecretScanStatus/At, ProductIntent.dtAssumptionsFileId, GrillSession.panelPreset/studioCaseType, ModelCall.panelPersonaIds). TestCase+TestRun+Persona backported from tech-arch DM-OQ resolutions. PRD traceability updated to v0.4+. Previous: 2026-06-21 \u2014 tech-arch phase complete, C4 L1/L2/L3, 10 services, RE pipeline, Model Router, 5 API contracts, AWS + Terraform, all DM-OQs resolved, threat model.",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "original_id": "CL-001",
+      "description": "Create Postgres DDL: context_entry_vectors table + partial hnsw index",
+      "domain": "Context-Library",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-002",
+      "original_id": "CL-002",
+      "description": "Create Neo4j schema: ContextEntry node with all Phase 1 fields and indexes",
+      "domain": "Context-Library",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-003",
+      "original_id": "GQ-002",
+      "description": "Implement tenant-aware Neo4j connection pool with per-tenant database routing",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-114"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-004",
+      "original_id": "GQ-007",
+      "description": "Implement AaC YAML loader: parse committed target-state YAML from Git and upsert ArchitectureState + ArchitectureElement nodes into Neo4j",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-003"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-005",
+      "original_id": "MR-001",
+      "description": "Postgres schema: AgentRole, Session, ModelCall, BudgetEvent, BypassEvent, HumanRoleAssignment, DeclassificationEvent tables",
+      "domain": "Model-Router-Governance",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-006",
+      "original_id": "QI-003",
+      "description": "Create neo4j-client and pg-client shared packages",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-050"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-007",
+      "original_id": "QI-016",
+      "description": "Write Terraform RDS Postgres 15 + pgvector module",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-105"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-008",
+      "original_id": "QI-017",
+      "description": "Write Terraform Neo4j EC2 cluster module (3-node, EBS encrypted)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-105"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-009",
+      "original_id": "QI-019",
+      "description": "Implement Postgres migration system (forward + rollback scripts, smoke test in CI)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-006",
+        "TASK-007"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-010",
+      "original_id": "QI-020",
+      "description": "Implement Neo4j schema constraints and indexes via migration scripts",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-006",
+        "TASK-008"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-011",
+      "original_id": "RG-001",
+      "description": "Define CodeNode Neo4j schema migration and index DDL",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-012",
+      "original_id": "TA-001",
+      "description": "Postgres schema: HumanRoleAssignment, TenantOnboardingStatus, DataDeletionCertificate, Notification tables",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-013",
+      "original_id": "TA-003",
+      "description": "Neo4j tenant routing table: provisioning and connection-pool router",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "data",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-012"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-014",
+      "original_id": "CL-003",
+      "description": "Create Neo4j schema: Standard and ApprovedLibrary nodes with indexes",
+      "domain": "Context-Library",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-015",
+      "original_id": "GQ-003",
+      "description": "Implement pgvector Postgres connection pool and context_entry_vectors query layer",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-114"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-016",
+      "original_id": "IJ-001",
+      "description": "Define SyncPolicy Postgres schema and seed default Jira policy",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-017",
+      "original_id": "IJ-002",
+      "description": "Extend WorkItem Neo4j schema and Jest schema test",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-016"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-018",
+      "original_id": "L2-001",
+      "description": "Define and validate L2 Neo4j schema invariants and namespace guard",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-011"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-019",
+      "original_id": "RG-002",
+      "description": "Define IngestRun and IngestionSecretScanEvent Postgres schema",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-020",
+      "original_id": "TA-002",
+      "description": "Postgres schema: MetricSample table and MetricSample indexes for time-series queries",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "data",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-021",
+      "original_id": "CL-004",
+      "description": "Implement injection-scan pipeline: pattern-based + LLM-judge, quarantine state machine",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-002"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-022",
+      "original_id": "GQ-008",
+      "description": "Implement deterministic AaC graph-diff engine and GET /api/v1/graph/aac-diff/{appId} endpoint",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-036",
+        "TASK-004"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-023",
+      "original_id": "L2-005",
+      "description": "Implement EvidenceItem clustering and SemanticConcept candidate generator",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-040",
+        "TASK-041",
+        "TASK-042"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-024",
+      "original_id": "L2-007",
+      "description": "Implement back-translation characterisation test generator",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-043",
+        "TASK-025"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-025",
+      "original_id": "RG-004",
+      "description": "Implement LSP adapter interface and lifecycle management",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-051"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-026",
+      "original_id": "RG-006",
+      "description": "Implement Graph Delta Writer with MERGE semantics and transactional batch writes",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-011",
+        "TASK-051"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-027",
+      "original_id": "CL-006",
+      "description": "Implement ContextEntry curation lifecycle state machine with immutable-by-version semantics",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-002",
+        "TASK-021"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-028",
+      "original_id": "CL-007",
+      "description": "Implement atomic vector version swap: embed new version, tombstone old, with rollback on failure",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-001",
+        "TASK-027"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-029",
+      "original_id": "CL-008",
+      "description": "Implement pgvector semantic search: retrieve endpoint with retiredAt exclusion and scope filtering",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-001",
+        "TASK-028"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-030",
+      "original_id": "CL-009",
+      "description": "Implement same-tier certified conflict detection and ContextConflict surfacing",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-027"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-031",
+      "original_id": "CL-010",
+      "description": "Implement taint metadata enforcement: write-time validation and propagation rule",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-002"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-032",
+      "original_id": "CL-011",
+      "description": "Implement embedding model governance: version pinning, cost-gate, stale-embedding downweight",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-001",
+        "TASK-028"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-033",
+      "original_id": "CL-012",
+      "description": "Implement Standards registry CRUD: create, certify, deprecate, anti-duplication check",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-014"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-034",
+      "original_id": "GQ-004",
+      "description": "Implement node lookup endpoint: GET /api/v1/graph/nodes/{nodeId} with full edge projection",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-003"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-035",
+      "original_id": "GQ-005",
+      "description": "Implement semantic search endpoint: POST /api/v1/graph/search with pgvector cosine similarity and filter support",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-015",
+        "TASK-034"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-036",
+      "original_id": "GQ-006",
+      "description": "Implement BFS call-graph traversal endpoint: POST /api/v1/graph/callgraph with cycle detection and depth cap",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-003",
+        "TASK-034"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-037",
+      "original_id": "IJ-003",
+      "description": "Implement JiraTicketConnector and Jira REST API v3 adapter",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-017"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-038",
+      "original_id": "IJ-004",
+      "description": "Implement SyncPolicy enforcement engine with conflict detection",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-016",
+        "TASK-037"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-039",
+      "original_id": "IJ-010",
+      "description": "Implement deterministic broken-link traceability checker",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-058"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-040",
+      "original_id": "L2-002",
+      "description": "Implement EvidenceItem harvester \u2014 testAssertion signal extractor",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-018",
+        "TASK-019"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-041",
+      "original_id": "L2-003",
+      "description": "Implement EvidenceItem harvester \u2014 gitCommit signal extractor",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-018",
+        "TASK-051"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-042",
+      "original_id": "L2-004",
+      "description": "Implement EvidenceItem harvester \u2014 predicate, schemaConstraint, and errorString extractors",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-018",
+        "TASK-019"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-043",
+      "original_id": "L2-006",
+      "description": "Implement corroboration-count confidence scorer with abstention logic",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-023"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-044",
+      "original_id": "L2-009",
+      "description": "Implement ConflictEvent detector and emitter",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-023",
+        "TASK-025"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-045",
+      "original_id": "L2-010",
+      "description": "Implement staleness propagation on L1 graph updates",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-023",
+        "TASK-052"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-046",
+      "original_id": "MR-002",
+      "description": "OPA Rego bundle: taint egress policy (keel/taint/taint_policy.rego)",
+      "domain": "Model-Router-Governance",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-005"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-047",
+      "original_id": "MR-003",
+      "description": "OPA Rego bundle: agent privilege policy (keel/privilege/privilege_policy.rego)",
+      "domain": "Model-Router-Governance",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-005"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-048",
+      "original_id": "MR-004",
+      "description": "OPA Rego bundle: anti-pattern detection policy (keel/standards/antipatterns.rego)",
+      "domain": "Model-Router-Governance",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-046",
+        "TASK-047"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-049",
+      "original_id": "MR-005",
+      "description": "Context assembly pipeline: Priority Stack Loader and Truncation Engine",
+      "domain": "Model-Router-Governance",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-005"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-050",
+      "original_id": "QI-002",
+      "description": "Create shared-types package with canonical entity TypeScript interfaces",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-101"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-051",
+      "original_id": "RG-003",
+      "description": "Implement CodeNode normalisation domain model and invariant validators",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-011"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-052",
+      "original_id": "RG-005",
+      "description": "Implement Tree-sitter parser for TypeScript and Python",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-051"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-053",
+      "original_id": "TA-004",
+      "description": "OIDC JWT validation middleware: JWKS fetch, signature verification, claim extraction",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-012"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-054",
+      "original_id": "TA-005",
+      "description": "RBAC enforcement middleware: HumanRoleAssignment lookup, route-to-required-role map, OPA privilege check",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-012",
+        "TASK-053"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-055",
+      "original_id": "CL-005",
+      "description": "Implement terse-by-policy token count warning at entry submission",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-002"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-056",
+      "original_id": "CL-013",
+      "description": "Implement ApprovedLibrary catalog CRUD and anti-duplication enforcement hook",
+      "domain": "Context-Library",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-014"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-057",
+      "original_id": "GQ-009",
+      "description": "Implement graph freshness endpoint: GET /api/v1/graph/freshness/{appId}",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-003"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-058",
+      "original_id": "IJ-005",
+      "description": "Implement WorkItem MIRRORS Requirement Neo4j edge creation",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-017"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-059",
+      "original_id": "MR-006",
+      "description": "Context assembly pipeline: Taint Aggregator (monotonic union across assembled context objects)",
+      "domain": "Model-Router-Governance",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-049"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-060",
+      "original_id": "TA-006",
+      "description": "Per-request audit log writer: immutable append-only audit records to Postgres",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-053",
+        "TASK-054"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-061",
+      "original_id": "TA-007",
+      "description": "Rate limiter: 100 req/min per tenant with configurable override, Redis sliding-window",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "domain",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-053"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-062",
+      "original_id": "CL-014",
+      "description": "Implement Context Service HTTP API: all endpoints with RBAC enforcement and human-write guard",
+      "domain": "Context-Library",
+      "layer": "application",
+      "phase": 1,
+      "effort": "L",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-021",
+        "TASK-055",
+        "TASK-027",
+        "TASK-029",
+        "TASK-030",
+        "TASK-031",
+        "TASK-033",
+        "TASK-056"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-063",
+      "original_id": "TA-009",
+      "description": "Tenant offboarding workflow: data export, destruction sequence, dual-auth, DataDeletionCertificate issuance",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-012",
+        "TASK-013",
+        "TASK-054"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-064",
+      "original_id": "CL-016",
+      "description": "Implement context priority stack assembly for Model Router context assembly pipeline",
+      "domain": "Context-Library",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-029",
+        "TASK-031"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-065",
+      "original_id": "GQ-010",
+      "description": "Implement AaC impact analysis Cypher query and async trigger on AaC change events",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-004",
+        "TASK-022"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-066",
+      "original_id": "GQ-011",
+      "description": "Implement anti-duplication cross-check: query L1 graph and standards registry for proposed symbol or library name",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-035"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-067",
+      "original_id": "IJ-006",
+      "description": "Implement incremental sync orchestrator (POST /jira/sync/:tenantId)",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-037",
+        "TASK-038",
+        "TASK-058"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-068",
+      "original_id": "IJ-007",
+      "description": "Implement Keel-to-Jira write-back for keel-wins fields",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-037",
+        "TASK-038",
+        "TASK-058"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-069",
+      "original_id": "L2-011",
+      "description": "Implement SemanticConcept certification API endpoints",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-023",
+        "TASK-043"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-070",
+      "original_id": "L2-012",
+      "description": "Wire L2 harvesting pipeline into RE Ingestion Service post-L1 write",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-040",
+        "TASK-041",
+        "TASK-042",
+        "TASK-023",
+        "TASK-043",
+        "TASK-044",
+        "TASK-045"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-071",
+      "original_id": "MR-007",
+      "description": "OPA sidecar integration: synchronous egress check call in Model Router before every dispatch",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-046",
+        "TASK-059"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-072",
+      "original_id": "MR-008",
+      "description": "Budget enforcement gate: pre-dispatch Session read, threshold evaluation, BudgetEvent writes",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-005",
+        "TASK-071"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-073",
+      "original_id": "MR-009",
+      "description": "Model version pinning and regression suite trigger (FR-MOD-07)",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-005",
+        "TASK-072"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-074",
+      "original_id": "MR-010",
+      "description": "Fallback hierarchy and circuit breaker (FR-MOD-10)",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-072",
+        "TASK-073"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-075",
+      "original_id": "MR-014",
+      "description": "HumanRoleAssignment CRUD and SCIM provisioning bridge",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-005"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-076",
+      "original_id": "MR-016",
+      "description": "Escalation ladder scheduler: advisory finding SLA clock and notification writes",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-005",
+        "TASK-093"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-077",
+      "original_id": "QI-025",
+      "description": "Implement GroundZeroChecklistStatus record for Keel's own repositories (FR-SCAF-01..05)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-009",
+        "TASK-098",
+        "TASK-142",
+        "TASK-150"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-078",
+      "original_id": "RG-007",
+      "description": "Implement Diff Computation Engine (GitHub API file diff)",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-051"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-079",
+      "original_id": "RG-008",
+      "description": "Implement full ingestion pipeline orchestrator with progress tracking",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-025",
+        "TASK-052",
+        "TASK-026",
+        "TASK-078"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-080",
+      "original_id": "RG-010",
+      "description": "Implement secret-scrub pass at ingestion (FR-ING-08)",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-019"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-081",
+      "original_id": "TA-008",
+      "description": "Tenant onboarding workflow: five-step state machine with completion gates (TenantOnboardingStatus)",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-012",
+        "TASK-013",
+        "TASK-054"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-082",
+      "original_id": "TA-010",
+      "description": "HumanRoleAssignment service: grant, revoke, and lookup with IdP SCIM sync",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-012",
+        "TASK-053",
+        "TASK-054"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-083",
+      "original_id": "TA-011",
+      "description": "Session management: Session entity lifecycle, budget state machine, BudgetEvent emission",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-012",
+        "TASK-054"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-084",
+      "original_id": "TA-012",
+      "description": "Trust-tier derivation job: compute Team.trustTier from bypass rate, CFR, and drift incidents",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-012",
+        "TASK-020"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-085",
+      "original_id": "TA-013",
+      "description": "Measurement plane: MetricSample ingestion API and lifecycle/DORA metric definitions seeding",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-020"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-086",
+      "original_id": "TA-014",
+      "description": "Degraded-mode cache: deterministic blocking controls from last-known-good state when services down",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-013",
+        "TASK-053"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-087",
+      "original_id": "TA-015",
+      "description": "Audit export job: SOC 2 / ISO 27001 examiner-ready JSON-Lines export to S3",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-012",
+        "TASK-060"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-088",
+      "original_id": "VS-003",
+      "description": "Implement MCP tools: graph_search, graph_callgraph, graph_freshness",
+      "domain": "VSCode-MCP",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-112"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-089",
+      "original_id": "VS-004",
+      "description": "Implement MCP tools: graph_aac_diff and context_retrieve",
+      "domain": "VSCode-MCP",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-112"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-090",
+      "original_id": "WD-003",
+      "description": "Build typed API client module with JWT injection and typed error handling",
+      "domain": "Web-Dashboard",
+      "layer": "application",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-133"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-091",
+      "original_id": "CL-015",
+      "description": "Implement staleness auto-flag scheduled job",
+      "domain": "Context-Library",
+      "layer": "application",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-027"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-092",
+      "original_id": "IJ-011",
+      "description": "Implement conflict resolution endpoint and audit log write",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "application",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-141"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-093",
+      "original_id": "MR-013",
+      "description": "BypassEvent ledger: append-only write on break-glass override and advisory escalation",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-005",
+        "TASK-123"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-094",
+      "original_id": "MR-015",
+      "description": "Provenance record creation on every ModelCall completion",
+      "domain": "Model-Router-Governance",
+      "layer": "application",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-122"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-095",
+      "original_id": "RG-009",
+      "description": "Implement Ingest Run Recorder (Postgres write + Application metadata update)",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "application",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-019",
+        "TASK-079"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-096",
+      "original_id": "L2-008",
+      "description": "Implement back-translation test executor with OCI container isolation",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-024"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-097",
+      "original_id": "QI-008",
+      "description": "Write multi-stage Dockerfiles for all 9 services",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "L",
+      "risk": "LOW",
+      "depends": [
+        "TASK-101",
+        "TASK-006"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-098",
+      "original_id": "QI-015",
+      "description": "Write Terraform ECS cluster + reusable fargate-service module for all 9 services",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "L",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-105",
+        "TASK-106"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-099",
+      "original_id": "CL-017",
+      "description": "Implement OPA Rego policy: taint egress check for context entries (context-specific rules)",
+      "domain": "Context-Library",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-031"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-100",
+      "original_id": "CL-018",
+      "description": "Seed enterprise-tier context library from ai-sdlc references/ and ARCH-STD-001",
+      "domain": "Context-Library",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-062"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-101",
+      "original_id": "QI-001",
+      "description": "Bootstrap npm workspaces monorepo structure",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-102",
+      "original_id": "QI-006",
+      "description": "Write GitHub Actions ci.yml workflow (lint, typecheck, test, build, sast, sca, opa-lint, tf-validate)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-155",
+        "TASK-156"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-103",
+      "original_id": "QI-007",
+      "description": "Write GitHub Actions deploy-staging.yml and deploy-prod.yml workflows",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-102",
+        "TASK-007"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-104",
+      "original_id": "QI-012",
+      "description": "Configure OTel Collector Fargate service and Dynatrace OTLP forwarding",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-150",
+        "TASK-010"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-105",
+      "original_id": "QI-013",
+      "description": "Write Terraform networking module (VPC, subnets, NAT GW, security groups)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-106",
+      "original_id": "QI-014",
+      "description": "Write Terraform ALB + WAF module",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-105"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-107",
+      "original_id": "QI-018",
+      "description": "Write Terraform IAM roles, ECR repositories, S3 buckets, and Secrets Manager stubs",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-105"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-108",
+      "original_id": "RG-011",
+      "description": "Implement GitHub webhook receiver HTTP handler (Git Integration Layer)",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-079"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-109",
+      "original_id": "RG-012",
+      "description": "Implement polling scheduler with staleness detection (FR-RE-18)",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-108"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-110",
+      "original_id": "TA-018",
+      "description": "OIDC tenant configuration: per-tenant IdP federation config schema and Keycloak dev stub",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-012",
+        "TASK-053"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-111",
+      "original_id": "VS-001",
+      "description": "Scaffold MCP Server service (services/mcp-server)",
+      "domain": "VSCode-MCP",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-112",
+      "original_id": "VS-002",
+      "description": "Implement MCP Server authentication middleware (Bearer JWT validation via API Gateway)",
+      "domain": "VSCode-MCP",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-111"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-113",
+      "original_id": "VS-006",
+      "description": "Scaffold VS Code extension package (extensions/keel-vscode)",
+      "domain": "VSCode-MCP",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-114",
+      "original_id": "GQ-001",
+      "description": "Define Graph Query Service TypeScript project skeleton with Express router, health endpoint, and Jest config",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-115",
+      "original_id": "IJ-009",
+      "description": "Implement sync scheduler (cron, per-tenant, 5-minute default)",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-141"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-116",
+      "original_id": "QI-027",
+      "description": "Configure local development docker-compose stack with all dependencies",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-097",
+        "TASK-009",
+        "TASK-010"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-117",
+      "original_id": "VS-005",
+      "description": "MCP Server Dockerfile, ECS task definition, and local docker-compose entry",
+      "domain": "VSCode-MCP",
+      "layer": "infrastructure",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-088",
+        "TASK-089"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-118",
+      "original_id": "WD-006",
+      "description": "Implement interactive code map page with D3/react-force-graph renderer and filter controls",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "L",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-090",
+        "TASK-147"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-119",
+      "original_id": "GQ-014",
+      "description": "Expose Graph Query Service endpoints through the API Gateway RBAC layer with tenantId header injection and rate limiting",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-160"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-120",
+      "original_id": "IJ-012",
+      "description": "Add conflict inbox and traceability broken-link panel to web UI posture dashboard",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-141",
+        "TASK-039",
+        "TASK-092"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-121",
+      "original_id": "L2-013",
+      "description": "Add L2 concept list and certification state to Graph Query Service API and MCP server",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-069",
+        "TASK-070"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-122",
+      "original_id": "MR-011",
+      "description": "Model Router dispatch endpoint: POST /router/dispatch with full pipeline integration",
+      "domain": "Model-Router-Governance",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-049",
+        "TASK-059",
+        "TASK-071",
+        "TASK-072",
+        "TASK-073",
+        "TASK-074"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-123",
+      "original_id": "MR-012",
+      "description": "API Gateway RBAC middleware: AgentRole privilege check via OPA privilege policy",
+      "domain": "Model-Router-Governance",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-047"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-124",
+      "original_id": "QI-011",
+      "description": "Implement Prometheus /metrics endpoint per service with keel_* metric families",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-150"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-125",
+      "original_id": "QI-024",
+      "description": "Add zod input validation middleware to all external service endpoints",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-050"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-126",
+      "original_id": "RG-013",
+      "description": "Implement repo enrolment API endpoint (POST /api/v1/ingestion/enrol)",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-108",
+        "TASK-109"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-127",
+      "original_id": "TA-016",
+      "description": "Portfolio dashboard API: aggregate lifecycle, DORA, and cost-per-feature metrics endpoint",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-085",
+        "TASK-020"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-128",
+      "original_id": "VS-007",
+      "description": "Implement extension activate/deactivate lifecycle, MCP client connection, and status bar item",
+      "domain": "VSCode-MCP",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-113"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-129",
+      "original_id": "VS-008",
+      "description": "Implement inline drift advisory (onDidSaveTextDocument \u2192 DiagnosticCollection)",
+      "domain": "VSCode-MCP",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-128"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-130",
+      "original_id": "VS-009",
+      "description": "Implement anti-duplication warning (onDidChangeTextDocument \u2192 Information diagnostic)",
+      "domain": "VSCode-MCP",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-128"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-131",
+      "original_id": "VS-010",
+      "description": "Implement keel.whatCallsThis, keel.findExistingUtil, and keel.viewOnCodeMap commands",
+      "domain": "VSCode-MCP",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-128"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-132",
+      "original_id": "WD-001",
+      "description": "Scaffold Next.js 14 App Router project with TypeScript strict and Tailwind CSS",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-133",
+      "original_id": "WD-002",
+      "description": "Implement OIDC authentication middleware with httpOnly JWT cookie and auto-refresh",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-132",
+        "TASK-012"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-134",
+      "original_id": "WD-005",
+      "description": "Build dashboard home page with enrolled repos list, freshness badges, and DORA strip",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-090",
+        "TASK-147"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-135",
+      "original_id": "WD-007",
+      "description": "Build node inspection panel with evidence display and IDE deep-link",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-118"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-136",
+      "original_id": "WD-008",
+      "description": "Implement L2 certification panel with Confirm/Reject/Edit actions and optimistic UI",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-135"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-137",
+      "original_id": "WD-010",
+      "description": "Implement advisory posture dashboard page with drift list, bypass ledger, and secret scan cards",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-090",
+        "TASK-147"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-138",
+      "original_id": "WD-011",
+      "description": "Build context library browser with scope grouping, conflict highlights, and entry creation form",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-090",
+        "TASK-147"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-139",
+      "original_id": "WD-012",
+      "description": "Implement tenant onboarding wizard with 5-step progress and repo enrollment step",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-090",
+        "TASK-147"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-140",
+      "original_id": "WD-014",
+      "description": "Implement global error boundary, loading skeletons, and empty-state components",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-134",
+        "TASK-118",
+        "TASK-137",
+        "TASK-138"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-141",
+      "original_id": "IJ-008",
+      "description": "Expose sync and conflict HTTP endpoints in Jira Connector service",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-067"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-142",
+      "original_id": "QI-009",
+      "description": "Implement /health endpoint (liveness + readiness) in each service",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-101"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-143",
+      "original_id": "RG-014",
+      "description": "Implement ingestion status and graph freshness read APIs",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-095"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-144",
+      "original_id": "RG-015",
+      "description": "Implement language tier badge and coverage-gap advisory",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-078",
+        "TASK-126"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-145",
+      "original_id": "VS-011",
+      "description": "Implement keel.grillMe placeholder panel (Phase 2 stub)",
+      "domain": "VSCode-MCP",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-113"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-146",
+      "original_id": "VS-012",
+      "description": "Package .vsix and add download endpoint to web dashboard",
+      "domain": "VSCode-MCP",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-128",
+        "TASK-129",
+        "TASK-130",
+        "TASK-131",
+        "TASK-145"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-147",
+      "original_id": "WD-004",
+      "description": "Implement shared layout with navigation shell, tenant header, and notification badge",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-133"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-148",
+      "original_id": "WD-009",
+      "description": "Build semantic search widget integrated into code map page",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-118"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-149",
+      "original_id": "WD-013",
+      "description": "Add FeatureCostEstimate placeholder page and CVE posture placeholder card",
+      "domain": "Web-Dashboard",
+      "layer": "delivery",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-147"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-150",
+      "original_id": "QI-010",
+      "description": "Instrument all services with OpenTelemetry (pino structured logging + OTel spans)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "L",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-101",
+        "TASK-006"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-151",
+      "original_id": "TA-017",
+      "description": "OPA Rego policies: privilege validation rules, blocking-list enforcement policy bundle",
+      "domain": "Tenant-Auth-Ops",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-054"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-152",
+      "original_id": "WD-015",
+      "description": "Accessibility audit and remediation pass for all Phase 1 pages",
+      "domain": "Web-Dashboard",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-134",
+        "TASK-118",
+        "TASK-137",
+        "TASK-138",
+        "TASK-139"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-153",
+      "original_id": "GQ-012",
+      "description": "Add OTel instrumentation spans to all Graph Query Service endpoints with tenantId, appId, and queryDurationMs attributes",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-034",
+        "TASK-035",
+        "TASK-036",
+        "TASK-022",
+        "TASK-057"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-154",
+      "original_id": "IJ-013",
+      "description": "Add OTel instrumentation and jira_sync_runs Postgres audit table",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-067",
+        "TASK-092"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-155",
+      "original_id": "QI-004",
+      "description": "Configure ESLint, Prettier, TypeScript strict mode across all workspaces",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-101"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-156",
+      "original_id": "QI-005",
+      "description": "Install and configure husky pre-commit hooks (commitlint, eslint, gitleaks, prettier)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-155"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-157",
+      "original_id": "QI-021",
+      "description": "Add gitleaks secrets scan and npm audit to CI pipeline",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-102"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-158",
+      "original_id": "RG-017",
+      "description": "Add OTel instrumentation to the RE Ingestion Service",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-079",
+        "TASK-095"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-159",
+      "original_id": "WD-016",
+      "description": "Add OTel instrumentation for page render times and API call latencies",
+      "domain": "Web-Dashboard",
+      "layer": "crosscutting",
+      "phase": 1,
+      "effort": "S",
+      "risk": "LOW",
+      "depends": [
+        "TASK-134",
+        "TASK-118"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-160",
+      "original_id": "GQ-013",
+      "description": "Write integration test suite for Graph Query Service covering all five endpoints against a seeded local Neo4j + pgvector dataset",
+      "domain": "Graph Query Service & Architecture-as-Code Drift",
+      "layer": "test",
+      "phase": 1,
+      "effort": "L",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-034",
+        "TASK-035",
+        "TASK-036",
+        "TASK-022",
+        "TASK-057",
+        "TASK-066"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-161",
+      "original_id": "RG-016",
+      "description": "Write Jest integration test suite for the full RE pipeline end-to-end",
+      "domain": "RE-Graph-L1 \u2014 Reverse-Engineering Deterministic Gr",
+      "layer": "test",
+      "phase": 1,
+      "effort": "L",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-126",
+        "TASK-143",
+        "TASK-144"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-162",
+      "original_id": "WD-017",
+      "description": "Write integration and end-to-end test suite for all dashboard pages",
+      "domain": "Web-Dashboard",
+      "layer": "test",
+      "phase": 1,
+      "effort": "L",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-134",
+        "TASK-118",
+        "TASK-135",
+        "TASK-136",
+        "TASK-148",
+        "TASK-137",
+        "TASK-138",
+        "TASK-139",
+        "TASK-149",
+        "TASK-152"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-163",
+      "original_id": "CL-019",
+      "description": "Write integration test suite: Context Service end-to-end happy and failure paths",
+      "domain": "Context-Library",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-062",
+        "TASK-091",
+        "TASK-064",
+        "TASK-099"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-164",
+      "original_id": "IJ-014",
+      "description": "End-to-end integration test: sync, conflict, resolve, traceability query",
+      "domain": "Integrations-Jira \u2014 Jira Integration, Traceability",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-067",
+        "TASK-068",
+        "TASK-115",
+        "TASK-039",
+        "TASK-092",
+        "TASK-154"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-165",
+      "original_id": "L2-014",
+      "description": "Write end-to-end integration test for full L2 pipeline on Keel codebase",
+      "domain": "Reverse-Engineering \u2014 Thin L2 Semantic Overlay",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-070",
+        "TASK-121"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-166",
+      "original_id": "MR-017",
+      "description": "OPA bundle CI pipeline and smoke tests for known-allow and known-deny cases",
+      "domain": "Model-Router-Governance",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-046",
+        "TASK-047",
+        "TASK-048"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-167",
+      "original_id": "MR-018",
+      "description": "Model Router end-to-end integration test suite",
+      "domain": "Model-Router-Governance",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-122",
+        "TASK-123",
+        "TASK-093",
+        "TASK-094",
+        "TASK-076",
+        "TASK-166"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-168",
+      "original_id": "QI-022",
+      "description": "Add OWASP ZAP baseline scan to deploy-staging.yml",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-103",
+        "TASK-098"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-169",
+      "original_id": "QI-023",
+      "description": "Add Redocly OpenAPI lint to CI and generate OpenAPI spec from code",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-102"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-170",
+      "original_id": "QI-026",
+      "description": "Write k6 performance test baseline script for RE ingestion pipeline",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-103",
+        "TASK-098"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-171",
+      "original_id": "QI-028",
+      "description": "Write integration test suite covering CI smoke tests (health, ingest, search, context, OPA)",
+      "domain": "Testing, Observability, Infrastructure & DevOps",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "LOW",
+      "depends": [
+        "TASK-142",
+        "TASK-009",
+        "TASK-010",
+        "TASK-116"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-172",
+      "original_id": "VS-013",
+      "description": "MCP Server and extension integration tests against staging stack",
+      "domain": "VSCode-MCP",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "MEDIUM",
+      "depends": [
+        "TASK-088",
+        "TASK-089",
+        "TASK-117",
+        "TASK-128",
+        "TASK-129",
+        "TASK-130",
+        "TASK-131"
+      ],
+      "status": "pending",
+      "tags": []
+    },
+    {
+      "id": "TASK-173",
+      "original_id": "VS-014",
+      "description": "Extension E2E smoke test with @vscode/test-electron",
+      "domain": "VSCode-MCP",
+      "layer": "test",
+      "phase": 1,
+      "effort": "M",
+      "risk": "HIGH",
+      "depends": [
+        "TASK-128",
+        "TASK-129",
+        "TASK-130",
+        "TASK-131",
+        "TASK-146"
+      ],
+      "status": "pending",
+      "tags": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "rules": [
+    {
+      "patterns": ["packages/db/src/schema/**", "packages/db/src/migrate.ts"],
+      "docs": ["docs/crucible/feature-spec.md"],
+      "reason": "DB schema or migration change — data model section of feature spec needs updating"
+    },
+    {
+      "patterns": ["apps/web/src/app/api/**"],
+      "docs": ["docs/crucible/feature-spec.md"],
+      "reason": "API route change — API surface and features sections need updating"
+    },
+    {
+      "patterns": ["apps/web/src/app/(app)/**"],
+      "docs": ["docs/crucible/feature-spec.md"],
+      "reason": "UI page change — features section may need updating"
+    },
+    {
+      "patterns": ["apps/web/src/lib/**"],
+      "docs": ["docs/crucible/feature-spec.md"],
+      "reason": "Shared lib change — agent design or feature behaviour may have changed"
+    },
+    {
+      "patterns": ["apps/engine/src/**"],
+      "docs": ["docs/crucible/feature-spec.md"],
+      "reason": "Engine change — challenge session or synthesis behaviour may have changed"
+    }
+  ],
+  "canonical-sources": [
+    "docs/crucible/PRD.md",
+    "docs/INDEX.md"
+  ],
+  "confluence-targets": {
+    "docs/crucible/feature-spec.md": "CONFLUENCE_PAGE_FEATURE_SPEC",
+    "docs/crucible/PRD.md": "CONFLUENCE_PAGE_PRD"
+  }
+}
